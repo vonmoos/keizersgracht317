@@ -1,0 +1,94 @@
+%%HEAD:Geschiedenis · per eeuw, toen en nu%%
+<div style="background: #F5F2EB; color: #22281F; font-family: 'Inter Tight', sans-serif; min-width: 320px">
+%%NAV:Geschiedenis:light%%
+
+<section style="max-width: 1312px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 40px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 5vw, 68px); line-height: 1.05; color: #2E4034">Vier eeuwen wonen en werken achter één gevel</h1>
+<p style="font-size: 18px; line-height: 1.7; color: #3E453B; max-width: 640px">Kies een periode. Onder de tijdlijn vergelijkt u archieffoto’s met het huis van nu.</p>
+</section>
+
+<!-- Periodekeuze -->
+<section style="max-width: 1312px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 96px; display: flex; flex-direction: column; gap: 48px">
+<div role="tablist" aria-label="Periodes" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid #22281F">
+<sc-for list="{{ eras }}" as="e" hint-placeholder-count="4">
+<sc-if value="{{ e.on }}" hint-placeholder-val="{{ false }}"><button role="tab" aria-selected="true" onClick="{{ e.pick }}" style="text-align: left; background: transparent; border: 0; border-top: 3px solid #A68A5B; margin-top: -2px; padding: 18px 16px 18px 0; cursor: pointer; font-family: 'Inter Tight', sans-serif; display: flex; flex-direction: column; gap: 6px; min-height: 44px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #2E4034; line-height: 1">{{ e.years }}</span><span style="font-size: 14px; color: #22281F; font-weight: 500">{{ e.short }}</span></button></sc-if>
+<sc-if value="{{ e.off }}" hint-placeholder-val="{{ true }}"><button role="tab" aria-selected="false" onClick="{{ e.pick }}" style="text-align: left; background: transparent; border: 0; border-top: 3px solid transparent; margin-top: -2px; padding: 18px 16px 18px 0; cursor: pointer; font-family: 'Inter Tight', sans-serif; display: flex; flex-direction: column; gap: 6px; min-height: 44px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #5E6459; line-height: 1">{{ e.years }}</span><span style="font-size: 14px; color: #5E6459">{{ e.short }}</span></button></sc-if>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start">
+<img src="{{ cur.img }}" alt="{{ cur.alt }}" style="flex: 3 1 520px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px">
+<div style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 42px; line-height: 1.1; color: #2E4034">{{ cur.title }}</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ cur.events }}" as="ev" hint-placeholder-count="4">
+<li style="display: flex; gap: 20px; padding: 14px 0; border-top: 1px solid #CFC9BA"><span style="flex: 0 0 72px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #7D6230; line-height: 1.1">{{ ev.y }}</span><span style="font-size: 16px; line-height: 1.6; color: #3E453B">{{ ev.t }}</span></li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- Toen en nu -->
+<section style="background: #ECE8DE">
+<div style="max-width: 1312px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #7D6230">TOEN EN NU</span><h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; line-height: 1.1; color: #2E4034">Hetzelfde huis, een eeuw later</h2></div>
+<p style="font-size: 15px; color: #3E453B; max-width: 420px">Schuif de lijn om archief en heden te vergelijken.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px">
+<figure style="display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: #DCE1D8">
+<img src="@@ins048" alt="Het tuinhuis nu" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="@@arch_tuinhuis1964" alt="Het tuinhuis in 1964" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); clip-path: {{ clipA }}">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #F5F2EB; left: {{ posA }}"></div>
+<span style="position: absolute; left: 12px; top: 12px; background: #2E4034; color: #F5F2EB; font-size: 12px; letter-spacing: .12em; font-weight: 600; padding: 6px 10px; border-radius: 4px">1964</span>
+<span style="position: absolute; right: 12px; top: 12px; background: #F5F2EB; color: #2E4034; font-size: 12px; letter-spacing: .12em; font-weight: 600; padding: 6px 10px; border-radius: 4px">NU</span>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #3E453B">Vergelijk het tuinhuis<input type="range" min="0" max="100" value="{{ a }}" onInput="{{ setA }}" style="width: 100%; accent-color: #2E4034; min-height: 28px"></label>
+<figcaption style="font-size: 13px; color: #5E6459">Het tuinhuis uit 1712 · archieffoto 1964, Stadsarchief Amsterdam</figcaption>
+</figure>
+<figure style="display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; background: #DCE1D8; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4A5047">Archieffoto achtergevel, juli 1914</div>
+<p style="font-size: 14px; color: #3E453B; min-height: 28px">Tweede vergelijking: achtergevel 1914 en nu, zodra de scan er is.</p>
+<figcaption style="font-size: 13px; color: #5E6459">De achtergevel aan de tuin · Stadsarchief Amsterdam</figcaption>
+</figure>
+</div>
+</div>
+</section>
+%%INC:foot%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { era: 1, a: 55, b: 55 }; }
+  renderVals() {
+    const E = [
+      { years: '1615', short: 'Een huis aan de gracht', title: 'Een huis aan de nieuwe gracht', img: '@@arch_attiek', alt: 'De gevel met attiek op een archieffoto', events: [
+        { y: '1615', t: 'Hans van der Voorde koopt de kavel en bouwt een huis, een tuinwoning en een stal.' },
+        { y: '1634', t: 'Het huis krijgt een naam: De Wildeman.' },
+        { y: '1655', t: 'Vanaf ca. 1655 komt Johan de Witt herhaaldelijk bij zijn zwager, bankier Jean Deutz.' },
+        { y: '1673', t: 'Het jaarlint “anno 1673” komt op de voorgevel. Nu zit het in de achtergevel.' } ] },
+      { years: '1712', short: 'Brants en de tsaar', title: 'Brants, de tsaar en de zalen', img: '@@ins043', alt: 'Een van de zalen uit 1761', events: [
+        { y: '1712', t: 'Christoffel Brants wordt eigenaar. Hij geeft de gevel zijn attiek en laat het tuinhuis bouwen.' },
+        { y: '1716', t: 'Tsaar Peter de Grote is in december te gast bij Brants.' },
+        { y: '1761', t: 'De zalen op de belétage krijgen hun huidige interieur.' },
+        { y: '1768', t: 'Rond 1768 staat het huis afgebeeld in het grachtenboek van Caspar Philips.' } ] },
+      { years: '1814', short: 'De familie Oyens', title: 'Een eeuw familie Oyens', img: '@@ins022', alt: 'Zaal uit 1761', events: [
+        { y: '1814', t: 'Het huis wordt geveild en komt in handen van de familie Oyens.' },
+        { y: '1904', t: 'Gustav Mahler bezoekt H.J. de Marez Oyens op 21 oktober.' },
+        { y: '1911', t: 'Einde van bijna een eeuw familie Oyens.' } ] },
+      { years: '1972', short: 'Werken en wonen', title: 'Werken aan de gracht, wonen aan de tuin', img: '@@ins084', alt: 'Kantoor in het voorhuis met zicht op de gracht', events: [
+        { y: '1972', t: 'Het voorhuis wordt kantoor, het achterhuis woning.' },
+        { y: '2019', t: 'VIS Architecten brengt de bouwgeschiedenis in kaart.' },
+        { y: 'Nu', t: 'De Wildeman is te koop.' } ] }
+    ];
+    const eras = E.map((e, i) => ({ ...e, on: i === this.state.era, off: i !== this.state.era, pick: () => this.setState({ era: i }) }));
+    const a = this.state.a, b = this.state.b;
+    return { eras, cur: E[this.state.era], a, b,
+      clipA: 'inset(0 ' + (100 - a) + '% 0 0)', posA: a + '%', 
+      setA: (ev) => this.setState({ a: +ev.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

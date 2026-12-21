@@ -1,0 +1,88 @@
+%%HEAD:360° · rondgang%%
+<div style="background: #F5F2EB; color: #22281F; font-family: 'Inter Tight', sans-serif; min-width: 320px">
+%%NAV:Rondleiding:light%%
+
+<section style="max-width: 1312px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 48px) 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #7D6230">360° RONDGANG</span>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1.05; color: #2E4034">Loop door De Wildeman</h1>
+</div>
+<p style="font-size: 16px; line-height: 1.6; color: #3E453B; max-width: 440px">Sleep in het beeld om rond te kijken, of kies hieronder een ruimte. De punten in beeld brengen u naar de volgende kamer.</p>
+</section>
+
+<!-- Kijker -->
+<section style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px)">
+<div role="region" aria-label="360°-kijker: {{ cur.name }}" style="position: relative; width: 100%; height: clamp(420px, 52vw, 720px); border-radius: 6px; overflow: hidden; background: #2E4034">
+<img src="{{ cur.img }}" alt="{{ cur.name }}" style="position: absolute; top: 0; height: 100%; width: 160%; max-width: none; object-fit: cover; left: {{ left }}">
+<div style="position: absolute; left: 20px; top: 20px; background: #F5F2EB; border-radius: 6px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: .16em; font-weight: 600; color: #7D6230">{{ cur.part }}</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #2E4034; line-height: 1.1">{{ cur.name }}</span>
+</div>
+<sc-if value="{{ cur.hasNext }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ goNext }}" style="position: absolute; left: 58%; top: 52%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; background: rgba(46,64,52,.88); color: #F5F2EB; border: 1px solid rgba(245,242,235,.6); border-radius: 999px; padding: 10px 18px 10px 10px; font: 500 14px 'Inter Tight', sans-serif; cursor: pointer; min-height: 44px">
+<span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #F5F2EB; display: inline-flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5F2EB"></span></span><span>Naar {{ cur.nextName }}</span></button>
+</sc-if>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="background: rgba(34,40,31,.78); color: #F5F2EB; font-size: 13px; padding: 8px 12px; border-radius: 6px">Voorbeeldbeeld · de 360°-opname komt hier</span>
+<div style="display: flex; gap: 8px">
+<button aria-label="Kijk naar links" onClick="{{ panL }}" style="width: 44px; height: 44px; border-radius: 6px; border: 0; background: #F5F2EB; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button aria-label="Kijk naar rechts" onClick="{{ panR }}" style="width: 44px; height: 44px; border-radius: 6px; border: 0; background: #F5F2EB; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+<button aria-label="Volledig scherm" style="width: 44px; height: 44px; border-radius: 6px; border: 0; background: #F5F2EB; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Ruimtes -->
+<section style="max-width: 1312px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 48px) 104px; display: flex; flex-direction: column; gap: 40px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #7D6230; padding-bottom: 12px; border-bottom: 1px solid #CFC9BA; font-family: 'Inter Tight', sans-serif">{{ g.label }}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{ g.rooms }}" as="r" hint-placeholder-count="3">
+<button onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; gap: 10px; font-family: 'Inter Tight', sans-serif">
+<img src="{{ r.img }}" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; outline: {{ r.ring }}; outline-offset: 3px">
+<span style="font-size: 15px; font-weight: 500; color: #22281F">{{ r.name }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+%%INC:foot%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { room: 'zaal', pan: 30 }; }
+  renderVals() {
+    const R = [
+      { id: 'hal', part: 'VOORHUIS', name: 'De hal', img: '@@ins089', next: 'gang' },
+      { id: 'kantoor', part: 'VOORHUIS', name: 'Kantoor aan de gracht', img: '@@ins084', next: 'hal' },
+      { id: 'kap', part: 'VOORHUIS', name: 'Kantoor onder de kap', img: '@@ins070', next: 'kantoor' },
+      { id: 'gang', part: 'TRAPPENHUIS', name: 'De gang', img: '@@ins092', next: 'trap' },
+      { id: 'trap', part: 'TRAPPENHUIS', name: 'Het trappenhuis', img: '@@ins009', next: 'zaal' },
+      { id: 'zaal', part: 'ACHTERHUIS', name: 'Zaal uit 1761', img: '@@ins043', next: 'woon' },
+      { id: 'woon', part: 'ACHTERHUIS', name: 'Woonkamer aan de tuin', img: '@@ins018', next: 'keuken' },
+      { id: 'keuken', part: 'ACHTERHUIS', name: 'Keuken', img: '@@ins013', next: 'tuin' },
+      { id: 'dak', part: 'ACHTERHUIS', name: 'Dakterras', img: '@@ins104', next: 'woonetage' },
+      { id: 'woonetage', part: 'ACHTERHUIS', name: 'Woonetage onder de kap', img: '@@ins100', next: 'zaal' },
+      { id: 'tuin', part: 'TUIN EN TUINHUIS', name: 'De tuin', img: '@@ins049', next: 'koepel' },
+      { id: 'koepel', part: 'TUIN EN TUINHUIS', name: 'Koepelkamer in het tuinhuis', img: '@@ins053', next: 'tuin' }
+    ];
+    const by = {}; R.forEach(r => by[r.id] = r);
+    const c = by[this.state.room];
+    const cur = { ...c, hasNext: !!c.next, nextName: c.next ? by[c.next].name.toLowerCase().replace(/^(de|het) /, m => m) : '' };
+    const pick = (id) => () => this.setState({ room: id, pan: 30 });
+    const labels = ['VOORHUIS', 'TRAPPENHUIS', 'ACHTERHUIS', 'TUIN EN TUINHUIS'];
+    const groups = labels.map(l => ({ label: l, rooms: R.filter(r => r.part === l).map(r => ({ ...r, on: r.id === c.id ? 'true' : 'false', ring: r.id === c.id ? '2px solid #A68A5B' : '2px solid transparent', pick: pick(r.id) })) }));
+    const pan = this.state.pan;
+    return { cur, groups, left: '-' + pan + '%',
+      goNext: () => this.setState({ room: c.next, pan: 30 }),
+      panL: () => this.setState({ pan: Math.max(0, pan - 10) }),
+      panR: () => this.setState({ pan: Math.min(60, pan + 10) }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /brochure/
+Sitemap: https://keizersgracht317.nl/sitemap.xml

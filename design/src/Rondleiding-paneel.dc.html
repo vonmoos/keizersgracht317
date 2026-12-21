@@ -1,0 +1,220 @@
+%%HEAD:Rondleiding · paneel en kijker%%
+<helmet><style>
+@keyframes kpulse{0%{transform:scale(.7);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+.kring{animation:kpulse 2.6s ease-out infinite;opacity:0}
+.kdot{transition:transform .25s ease}
+.kmark:hover .kdot,.kmark:focus-visible .kdot{transform:scale(1.35)}
+.kmark:hover .ktip,.kmark:focus-visible .ktip{opacity:1!important}
+.tthumbs::-webkit-scrollbar{height:0}
+@media (prefers-reduced-motion: reduce){.kring{animation:none!important;opacity:0!important}.kdot{transition:none}}
+.tgrid{max-width:1312px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(300px,368px) minmax(0,1fr);gap:72px;align-items:start}
+.tstage{display:flex;align-items:center;gap:20px}
+.tbox{position:relative;flex:1 1 auto;min-width:0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.tbox>img{max-width:100%;max-height:100%;border-radius:6px;display:block}
+.tarrow:hover{background:#2E4034!important;color:#F5F2EB!important}
+@media (max-width: 980px){.tgrid{grid-template-columns:1fr;gap:40px}.tstage{gap:10px}.tarrow{width:44px!important;height:44px!important}}
+@media (max-width: 760px){
+.tgrid{display:flex!important;flex-direction:column;gap:28px!important}
+.tgrid>aside{order:2;padding-top:0!important}
+.tgrid>div{order:1;width:100%}
+.tinfo{order:1;margin-top:0!important;padding-top:0!important;border-top:0!important}
+.tnav{order:2}
+.tmap{order:3;margin-top:32px}
+.tstage{position:relative}
+.tarrow{position:absolute;top:50%;margin-top:-22px;z-index:3;background:rgba(245,242,235,.92)!important;border:0!important;box-shadow:0 1px 4px rgba(34,40,31,.25)}
+.tstage>.tarrow:first-child{left:8px}.tstage>.tarrow:last-child{right:8px}
+.tmeta{margin:14px 0 0!important}
+}
+</style></helmet>
+<div style="background: #F5F2EB; color: #22281F; font-family: 'Inter Tight', sans-serif; min-width: 320px">
+%%NAV:Rondleiding:light%%
+<section class="r-pt-s" style="max-width: 1312px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 48px) 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; letter-spacing: .24em; font-weight: 600; color: #7D6230">RONDLEIDING</span>
+<h1 class="r-h1" style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; color: #2E4034; margin: 0">Loop door De Wildeman</h1>
+</div>
+
+</section>
+
+<section class="tgrid" aria-label="Rondleiding door het huis">
+<aside style="display: flex; flex-direction: column; padding-top: 64px">
+<div class="tmap" style="position: relative; width: 100%; aspect-ratio: 2122 / 1350">
+<img src="@@zij_strak" alt="Zijaanzicht van het huis: kies een plek" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<sc-for list="{{ marks }}" as="m" hint-placeholder-count="14">
+<button class="kmark" onClick="{{ m.pick }}" aria-label="{{ m.aria }}" aria-pressed="{{ m.pressed }}" style="position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; left: {{ m.left }}; top: {{ m.top }}; z-index: {{ m.z }}">
+<span aria-hidden="true" class="kring" style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: {{ m.ring }}; animation-name: {{ m.anim }}"></span>
+<span aria-hidden="true" class="kdot" style="position: absolute; left: 50%; top: 50%; border-radius: 50%; box-sizing: border-box; width: {{ m.size }}; height: {{ m.size }}; margin-left: {{ m.off }}; margin-top: {{ m.off }}; background: {{ m.fill }}; border: 2px solid #F5F2EB; box-shadow: 0 1px 3px rgba(34,40,31,.35)"></span>
+<span aria-hidden="true" class="ktip" style="position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #2E4034; color: #F5F2EB; font: 500 12px 'Inter Tight', sans-serif; padding: 6px 9px; border-radius: 5px; pointer-events: none; left: {{ m.tipLeft }}; right: {{ m.tipRight }}; opacity: {{ m.tipOp }}">{{ m.name }}</span>
+</button>
+</sc-for>
+</div>
+<div class="tinfo" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #DCD6C8; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; letter-spacing: .18em; font-weight: 600; color: #7D6230">STOP {{ stopNo }} VAN {{ stopTotal }} · {{ z.where }}</span>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px; line-height: 1.1; color: #2E4034; margin: 0">{{ z.title }}</h2>
+<p style="font-size: 15px; line-height: 1.65; color: #3E453B; margin: 4px 0 0">{{ z.text }}</p>
+<p style="font-size: 13px; color: #5E6459; margin: 0">{{ z.area }}</p>
+</div>
+<div class="tnav" style="margin-top: 24px"><div style="display: flex; gap: 8px">
+<button onClick="{{ prevStop }}" aria-label="Vorige plek" style="min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid #2E4034; background: transparent; color: #2E4034; cursor: pointer; font: 500 14px 'Inter Tight', sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button onClick="{{ nextStop }}" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: 6px; border: 0; background: #2E4034; color: #F5F2EB; cursor: pointer; font: 500 14px 'Inter Tight', sans-serif; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Volgende: {{ nextStopName }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div></div>
+</aside>
+<div>
+<div class="tstage">
+<button aria-label="{{ prevLabel }}" onClick="{{ prev }}" class="tarrow" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #2E4034; background: transparent; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center; visibility: {{ arrowVis }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div class="tbox" role="region" aria-label="Kijker: {{ z.title }}" onPointerDown="{{ pDown }}" onPointerMove="{{ pMove }}" onPointerUp="{{ pUp }}" onPointerCancel="{{ pUp }}" style="cursor: {{ cursor }}">
+<sc-if value="{{ showFoto }}" hint-placeholder-val="{{ true }}">
+<img src="{{ photo.src }}" alt="{{ photo.cap }}">
+</sc-if>
+<sc-if value="{{ show360 }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; border-radius: 6px; overflow: hidden">
+<canvas id="pano-gl" data-src="{{ z.pano }}" tabindex="0" aria-label="360°-opname van {{ z.title }}. Sleep of gebruik de pijltjestoetsen om rond te kijken." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; background: #1F2620"></canvas>
+<span style="position: absolute; left: 50%; top: 16px; transform: translateX(-50%); background: rgba(31,38,32,.78); color: #F5F2EB; font-size: 13px; padding: 8px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; pointer-events: none; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"></path></svg>Sleep om rond te kijken</span>
+</div>
+</sc-if>
+<sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; border-radius: 6px; background: #ECE8DE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #2E4034">{{ z.title }}</span>
+<span style="font-size: 15px; color: #5E6459">Van deze plek zijn nog geen foto’s.</span>
+</div>
+</sc-if>
+</div>
+<button aria-label="{{ nextLabel }}" onClick="{{ next }}" class="tarrow" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #2E4034; background: transparent; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center; visibility: {{ arrowVis }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<div class="tmeta" style="margin: 18px 68px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px">
+<p style="font-size: 14px; color: #5E6459; margin: 0">{{ caption }}</p>
+<sc-if value="{{ hasPano }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Weergave" style="display: flex; border: 1px solid #CFC9BA; border-radius: 6px; padding: 3px; gap: 3px">
+<button onClick="{{ setFoto }}" aria-pressed="{{ fotoPressed }}" style="min-height: 38px; padding: 0 16px; border: 0; border-radius: 4px; cursor: pointer; font: 500 14px 'Inter Tight', sans-serif; background: {{ fotoBg }}; color: {{ fotoFg }}">Foto’s</button>
+<button onClick="{{ set360 }}" aria-pressed="{{ panoPressed }}" style="min-height: 38px; padding: 0 16px; border: 0; border-radius: 4px; cursor: pointer; font: 500 14px 'Inter Tight', sans-serif; background: {{ panoBg }}; color: {{ panoFg }}">360°</button>
+</div>
+</sc-if>
+</div>
+<div class="tmeta" style="margin: 16px 68px 0"><sc-if value="{{ hasThumbs }}" hint-placeholder-val="{{ true }}">
+<div class="tthumbs" role="group" aria-label="Foto’s van deze plek" style="display: flex; gap: 8px; overflow-x: auto; padding: 3px">
+<sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="6">
+<button onClick="{{ t.pick }}" aria-label="{{ t.cap }}" style="position: relative; flex: 0 0 64px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 4px; outline: {{ t.ring }}; outline-offset: 2px"><img data-small src="{{ t.src }}" alt="" style="display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 4px"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: rgba(31,38,32,.45); color: #F5F2EB; font: 600 13px 'Inter Tight', sans-serif; letter-spacing: .04em; opacity: {{ t.badgeOp }}">{{ t.badge }}</span></button>
+</sc-for>
+</div>
+</sc-if></div>
+</div>
+</section>
+<section class="r-pb" style="max-width: 1312px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 120px">
+<a href="Fotos-per-ruimte.dc.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px; text-decoration: none; color: #22281F; background: #ECE8DE; border-radius: 6px; padding: 28px 32px">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; letter-spacing: .18em; font-weight: 600; color: #7D6230">FOTOGALERIJ</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #2E4034">Bekijk alle foto’s van het huis</span></span>
+<span style="display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; color: #2E4034">Naar de fotogalerij<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
+</a>
+</section>
+%%INC:foot%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { zone: 'a0', i: 0, mode: 'foto' }; }
+
+  // ---- 360°: equirectangulaire foto op een bol (WebGL), slepen om rond te kijken ----
+  componentDidMount() { this.syncPano(); }
+  componentDidUpdate() { this.syncPano(); }
+  componentWillUnmount() { if (this.pv) this.pv.destroy(); this.pv = null; }
+  panoTurn(d) { if (this.pv) this.pv.turn(d); }
+  syncPano() {
+    const c = document.getElementById('pano-gl');
+    const src = c ? c.getAttribute('data-src') : '';
+    if (this.pv && (!c || this.pv.canvas !== c || this.pv.src !== src)) { this.pv.destroy(); this.pv = null; }
+    if (c && src && !this.pv) this.pv = this.makePano(c, src);
+  }
+  makePano(canvas, src) {
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) return null;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;uniform sampler2D t;uniform float yaw,pit,f,asp;' +
+      'void main(){vec3 d=normalize(vec3(v.x*asp*f,v.y*f,-1.));float c=cos(pit),s=sin(pit);d=vec3(d.x,d.y*c-d.z*s,d.y*s+d.z*c);' +
+      'c=cos(yaw);s=sin(yaw);d=vec3(d.x*c-d.z*s,d.y,d.x*s+d.z*c);' +
+      'float lon=atan(d.x,-d.z),lat=asin(clamp(d.y,-1.,1.));gl_FragColor=texture2D(t,vec2(lon/6.2831853+.5,.5-lat/3.1415927));}'));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(pr, n), uy = U('yaw'), upi = U('pit'), uf = U('f'), ua = U('asp');
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const S = { yaw: 0, pit: 0, fov: 1.35, ready: false, auto: !reduce, raf: 0, last: 0, drag: null, dead: false };
+    const draw = (now) => {
+      S.raf = 0; if (S.dead || !S.ready) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (w && h && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; }
+      if (S.auto) { const dt = S.last ? Math.min(now - S.last, 50) : 0; S.yaw += dt * 0.00006; }
+      S.last = now;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(uy, S.yaw); gl.uniform1f(upi, S.pit); gl.uniform1f(uf, Math.tan(S.fov / 2)); gl.uniform1f(ua, canvas.width / Math.max(1, canvas.height));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (S.auto || S.anim) kick();
+    };
+    const kick = () => { if (!S.raf && !S.dead) S.raf = requestAnimationFrame(draw); };
+    const img = new Image();
+    img.onload = () => { if (S.dead) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); S.ready = true; kick(); };
+    img.src = src;
+    const stop = () => { S.auto = false; };
+    const down = (e) => { stop(); S.drag = { x: e.clientX, y: e.clientY, yaw: S.yaw, pit: S.pit }; try { canvas.setPointerCapture(e.pointerId); } catch (er) {} canvas.style.cursor = 'grabbing'; };
+    const move = (e) => { if (!S.drag) return; const k = 2 * Math.tan(S.fov / 2) / Math.max(1, canvas.clientHeight);
+      S.yaw = S.drag.yaw - (e.clientX - S.drag.x) * k; S.pit = Math.max(-1.35, Math.min(1.35, S.drag.pit + (e.clientY - S.drag.y) * k)); kick(); };
+    const up = () => { S.drag = null; canvas.style.cursor = 'grab'; };
+    const key = (e) => { const m = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key]; if (!m) return; e.preventDefault(); stop(); S.yaw += m[0]; S.pit = Math.max(-1.35, Math.min(1.35, S.pit + m[1])); kick(); };
+    canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('keydown', key);
+    const ro = window.ResizeObserver ? new ResizeObserver(kick) : null; if (ro) ro.observe(canvas);
+    return {
+      canvas, src,
+      turn: (deg) => { stop(); const from = S.yaw, to = S.yaw + deg * Math.PI / 180, t0 = performance.now();
+        if (reduce) { S.yaw = to; kick(); return; }
+        S.anim = true; const step = (now) => { const p = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - p, 3); S.yaw = from + (to - from) * e; if (p < 1) requestAnimationFrame(step); else S.anim = false; kick(); }; requestAnimationFrame(step); },
+      destroy: () => { S.dead = true; if (S.raf) cancelAnimationFrame(S.raf); if (ro) ro.disconnect();
+        canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move);
+        canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('keydown', key); }
+    };
+  }
+
+  renderVals() {
+%%ZDATA%%
+    const st = this.state, cur = Z[st.zone];
+    const go = (id) => () => this.setState({ zone: id, i: 0, mode: Z[id].pano ? '360' : 'foto' });
+    const tourAll = tour.filter(id => Z[id].photos.length || Z[id].pano);
+    const marks = tour.map(id => { const d = Z[id], on = id === st.zone, cx = d.mx || d.x + d.w / 2, cy = d.my || d.y + d.h / 2, right = cx > 700; return {
+      name: d.title + (d.pano ? ' · 360°' : ''), aria: d.part.toLowerCase() + ', ' + d.floor.toLowerCase() + ': ' + d.title, pressed: on ? 'true' : 'false', pick: go(id),
+      left: ((cx - 22.098) / 1042.054 * 100).toFixed(3) + '%', top: ((cy - 19.152) / 662.946 * 100).toFixed(3) + '%', z: on ? 3 : 2,
+      size: on ? '18px' : '12px', off: on ? '-9px' : '-6px', fill: on ? '#2E4034' : '#A68A5B', ring: 'rgba(46,64,52,.45)', anim: on ? 'kpulse' : 'none',
+      tipLeft: right ? 'auto' : '38px', tipRight: right ? '38px' : 'auto', tipOp: 0 }; });
+    const n = cur.photos.length, i = Math.min(st.i, Math.max(0, n - 1));
+    const has = n > 0, hasPano = !!cur.pano, is360 = st.mode === '360' && hasPano;
+    const T = tourAll.indexOf(st.zone) >= 0 ? tourAll : tourAll.concat([st.zone]); const k = T.indexOf(st.zone), N = tourAll.length;
+    const wrap = (v) => ((v % 50) + 50) % 50;
+    const step = (d) => () => this.setState({ i: (i + d + n) % n });
+    return {
+      z: { ...cur, where: cur.part + ' · ' + cur.floor }, marks,
+      photo: has ? cur.photos[i] : { src: '', cap: '' }, hasPhotos: has, arrowVis: has || is360 ? 'visible' : 'hidden', hasThumbs: has || hasPano,
+      showFoto: has && !is360, show360: is360, showEmpty: !has && !is360, hasPano,
+      caption: is360 ? '360°-opname · ' + cur.title : !has ? '' : cur.photos[i].cap + ' · ' + (i + 1) + ' / ' + n,
+      prev: is360 ? () => this.panoTurn(-45) : step(-1),
+      next: is360 ? () => this.panoTurn(45) : step(1),
+      prevLabel: is360 ? 'Kijk naar links' : 'Vorige foto', nextLabel: is360 ? 'Kijk naar rechts' : 'Volgende foto',
+      cursor: 'default',
+      pDown: () => {},
+      pMove: () => {},
+      pUp: () => { this.drag = null; },
+      setFoto: () => this.setState({ mode: 'foto' }), set360: () => hasPano && this.setState({ mode: '360' }),
+      fotoPressed: is360 ? 'false' : 'true', panoPressed: is360 ? 'true' : 'false',
+      fotoBg: is360 ? 'transparent' : '#2E4034', fotoFg: is360 ? '#2E4034' : '#F5F2EB',
+      panoBg: is360 ? '#2E4034' : 'transparent', panoFg: is360 ? '#F5F2EB' : '#2E4034',
+      thumbs: (hasPano ? [{ src: cur.pano, cap: '360°-opname van ' + cur.title, ring: is360 ? '2px solid #A68A5B' : '2px solid transparent', pick: () => this.setState({ mode: '360' }), badge: '360°', badgeOp: 1 }] : []).concat(cur.photos.map((p, j) => ({ ...p, badge: '', badgeOp: 0, ring: j === i && !is360 ? '2px solid #A68A5B' : '2px solid transparent', pick: () => this.setState({ i: j, mode: 'foto' }) }))),
+      stopNo: Math.min(k + 1, N), stopTotal: N, nextStopName: Z[T[(k + 1) % T.length]].title.toLowerCase(),
+      prevStop: go(T[(k - 1 + T.length) % T.length]), nextStop: go(T[(k + 1) % T.length])
+    };
+  }
+}
+</script>
+</body>
+</html>

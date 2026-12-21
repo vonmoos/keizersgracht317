@@ -1,0 +1,81 @@
+%%HEAD:360° · met plattegrond%%
+<div style="background: #2E4034; color: #F5F2EB; font-family: 'Inter Tight', sans-serif; min-width: 320px">
+%%NAV:Rondleiding:dark%%
+
+<section style="max-width: 1440px; margin: 0 auto; padding: 32px clamp(20px, 3vw, 40px) 56px; display: flex; flex-wrap: wrap; gap: 24px">
+<!-- Paneel met verdieping en plattegrond -->
+<aside style="flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #CDB88E">360° RONDGANG</span>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.05">Kies een plek in het huis</h1>
+</div>
+<div role="group" aria-label="Verdieping" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ floors }}" as="f" hint-placeholder-count="5">
+<button onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="font: 500 14px 'Inter Tight', sans-serif; min-height: 40px; padding: 0 14px; border-radius: 6px; cursor: pointer; border: 1px solid rgba(245,242,235,.35); background: {{ f.bg }}; color: {{ f.fg }}">{{ f.name }}</button>
+</sc-for>
+</div>
+<div style="position: relative; width: 100%; max-width: 300px; aspect-ratio: 1 / 2; align-self: center">
+<svg viewBox="0 0 300 600" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<rect x="0" y="0" width="300" height="28" fill="#4A6355"></rect>
+<text x="150" y="19" font-size="10" letter-spacing="2" text-anchor="middle" fill="#E4E0D4" font-family="Inter Tight, sans-serif">KEIZERSGRACHT</text>
+<rect x="90" y="40" width="120" height="160" fill="rgba(245,242,235,.10)" stroke="#E4E0D4" stroke-width="1"></rect>
+<rect x="110" y="200" width="80" height="50" fill="rgba(166,138,91,.25)" stroke="#E4E0D4" stroke-width="1"></rect>
+<rect x="90" y="250" width="120" height="120" fill="rgba(245,242,235,.10)" stroke="#E4E0D4" stroke-width="1"></rect>
+<rect x="60" y="370" width="180" height="170" fill="rgba(220,225,216,.08)" stroke="#E4E0D4" stroke-width="1" stroke-dasharray="3 4"></rect>
+<rect x="60" y="540" width="180" height="40" fill="rgba(245,242,235,.10)" stroke="#E4E0D4" stroke-width="1"></rect>
+<text x="150" y="64" font-size="9" letter-spacing="1.6" text-anchor="middle" fill="#E4E0D4" font-family="Inter Tight, sans-serif">VOORHUIS</text>
+<text x="150" y="274" font-size="9" letter-spacing="1.6" text-anchor="middle" fill="#E4E0D4" font-family="Inter Tight, sans-serif">ACHTERHUIS</text>
+<text x="150" y="394" font-size="9" letter-spacing="1.6" text-anchor="middle" fill="#E4E0D4" font-family="Inter Tight, sans-serif">TUIN</text>
+<text x="150" y="597" font-size="9" letter-spacing="1.6" text-anchor="middle" fill="#E4E0D4" font-family="Inter Tight, sans-serif">TUINHUIS</text>
+</svg>
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+<button aria-label="{{ d.name }}" onClick="{{ d.pick }}" style="position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; background: transparent; cursor: pointer; left: {{ d.x }}; top: {{ d.y }}; display: flex; align-items: center; justify-content: center">
+<span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid #F5F2EB; background: {{ d.fill }}; box-shadow: 0 0 0 4px {{ d.halo }}"></span>
+</button>
+</sc-for>
+</div>
+<p style="font-size: 13px; line-height: 1.5; color: #D9D5C9">Schematische plattegrond; de punten zijn een voorbeeldindeling tot de opnames er zijn.</p>
+</aside>
+
+<!-- Kijker -->
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div role="region" aria-label="360°-kijker: {{ cur.name }}" style="position: relative; width: 100%; height: clamp(420px, 56vw, 760px); border-radius: 6px; overflow: hidden; background: #22281F">
+<img src="{{ cur.img }}" alt="{{ cur.name }}" style="position: absolute; top: 0; left: -20%; height: 100%; width: 150%; max-width: none; object-fit: cover">
+<div style="position: absolute; right: 16px; top: 16px; display: flex; gap: 8px">
+<button aria-label="Automatisch draaien" style="width: 44px; height: 44px; border-radius: 6px; border: 0; background: #F5F2EB; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"></path></svg></button>
+<button aria-label="Volledig scherm" style="width: 44px; height: 44px; border-radius: 6px; border: 0; background: #F5F2EB; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+</div>
+<span style="position: absolute; left: 16px; bottom: 16px; background: rgba(34,40,31,.78); color: #F5F2EB; font-size: 13px; padding: 8px 12px; border-radius: 6px">Voorbeeldbeeld · sleep om rond te kijken</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px">
+<div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap"><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px">{{ cur.name }}</span><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #CDB88E">{{ cur.where }}</span></div>
+<a href="Fotos-per-ruimte.dc.html" style="color: #F5F2EB; font-size: 14px; font-weight: 500; text-underline-offset: 4px">Foto’s van deze ruimte</a>
+</div>
+</div>
+</section>
+<div style="border-top: 1px solid rgba(245,242,235,.2)"></div>
+%%INC:foot%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { floor: 1, spot: 'zaal' }; }
+  renderVals() {
+    const F = [
+      { name: 'Souterrain', spots: [ { id: 'keuken', name: 'Keuken', where: 'ACHTERHUIS · SOUTERRAIN', img: '@@ins013', x: 40, y: 50 }, { id: 'woon', name: 'Woonkamer aan de tuin', where: 'ACHTERHUIS · SOUTERRAIN', img: '@@ins018', x: 60, y: 58 } ] },
+      { name: 'Begane grond', spots: [ { id: 'hal', name: 'De hal', where: 'VOORHUIS', img: '@@ins089', x: 50, y: 16 }, { id: 'trap', name: 'Het trappenhuis', where: 'TRAPPENHUIS', img: '@@ins009', x: 50, y: 37.5 }, { id: 'zaal', name: 'Zaal uit 1761', where: 'ACHTERHUIS · BELÉTAGE', img: '@@ins043', x: 50, y: 52 }, { id: 'tuin', name: 'De tuin', where: 'TUIN', img: '@@ins049', x: 50, y: 76 }, { id: 'koepel', name: 'Koepelkamer', where: 'TUINHUIS', img: '@@ins053', x: 50, y: 93 } ] },
+      { name: 'Eerste', spots: [ { id: 'kantoor', name: 'Kantoor aan de gracht', where: 'VOORHUIS', img: '@@ins084', x: 50, y: 12 }, { id: 'ramen', name: 'Kamer met hoge ramen', where: 'ACHTERHUIS', img: '@@ins042', x: 50, y: 52 } ] },
+      { name: 'Dak', spots: [ { id: 'dak', name: 'Dakterras', where: 'ACHTERHUIS', img: '@@ins104', x: 50, y: 50 }, { id: 'woonetage', name: 'Woonetage onder de kap', where: 'ACHTERHUIS', img: '@@ins100', x: 40, y: 56 } ] },
+      { name: 'Kap voorhuis', spots: [ { id: 'kap', name: 'Kantoor onder de kap', where: 'VOORHUIS', img: '@@ins070', x: 50, y: 20 } ] }
+    ];
+    const fl = F[this.state.floor];
+    const all = {}; F.forEach(f => f.spots.forEach(s => all[s.id] = s));
+    const cur = all[this.state.spot] || fl.spots[0];
+    const floors = F.map((f, i) => { const on = i === this.state.floor; return { name: f.name, pressed: on ? 'true' : 'false', bg: on ? '#F5F2EB' : 'transparent', fg: on ? '#2E4034' : '#F5F2EB', pick: () => this.setState({ floor: i, spot: f.spots[0].id }) }; });
+    const dots = fl.spots.map(s => { const on = s.id === cur.id; return { name: s.name, x: s.x + '%', y: s.y + '%', fill: on ? '#A68A5B' : '#2E4034', halo: on ? 'rgba(166,138,91,.35)' : 'transparent', pick: () => this.setState({ spot: s.id }) }; });
+    return { floors, dots, cur };
+  }
+}
+</script>
+</body>
+</html>

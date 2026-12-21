@@ -1,0 +1,117 @@
+%%HEAD:Overzicht · richting B · Doorsnede%%
+<div style="background: #F5F2EB; color: #22281F; font-family: 'Inter Tight', sans-serif; min-width: 320px">
+<div style="background: #2E4034">%%NAV:Overzicht:dark%%</div>
+
+<!-- Hero: gevel over de volle breedte, naam in de groene band eronder -->
+<section>
+<img src="@@ins005" alt="De Wildeman aan de Keizersgracht" style="width: 100%; height: clamp(420px, 58vw, 820px); object-fit: cover">
+<div style="background: #2E4034; color: #F5F2EB; padding: 48px clamp(20px, 4vw, 48px) 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 6vw, 84px); letter-spacing: .22em; line-height: 1">DE WILDEMAN</h1>
+<p style="font-size: 13px; letter-spacing: .3em; color: #E4E0D4">KEIZERSGRACHT 317 · AMSTERDAM</p>
+<p style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #F5F2EB; margin-top: 10px">Vier eeuwen wonen en werken achter één gevel.</p>
+</div>
+</section>
+
+<!-- Signatuur: de doorsnede als ingang -->
+<section style="max-width: 1312px; margin: 0 auto; padding: 104px clamp(20px, 4vw, 48px) 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #7D6230">HET HUIS IN DOORSNEDE</span>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 52px; line-height: 1.05; color: #2E4034">Van gracht tot tuin</h2>
+</div>
+<p style="font-size: 16px; line-height: 1.6; color: #3E453B; max-width: 420px">Kies een deel van het huis. Aan de gracht wordt nu gewerkt, aan de tuin gewoond.</p>
+</div>
+<svg viewBox="0 0 1000 360" role="img" aria-label="Doorsnede van het huis: gracht, voorhuis, trappenhuis, achterhuis, tuin en tuinhuis" style="width: 100%; height: auto; display: block">
+<rect x="0" y="300" width="70" height="34" fill="#C9D4CF"></rect>
+<text x="35" y="352" font-size="10" letter-spacing="2" text-anchor="middle" fill="#4A5047" font-family="Inter Tight, sans-serif">GRACHT</text>
+<path d="M80 300V112H112V82H128V62H252V82H268V112H300V300Z" fill="{{f.voorhuis}}" stroke="#22281F" stroke-width="1.2" onClick="{{ pick.voorhuis }}" style="cursor: pointer"></path>
+<path d="M80 150H300M80 188H300M80 226H300M80 264H300" stroke="#22281F" stroke-width=".5" fill="none"></path>
+<path d="M300 300V196H380V300Z" fill="{{f.trappenhuis}}" stroke="#22281F" stroke-width="1.2" onClick="{{ pick.trappenhuis }}" style="cursor: pointer"></path>
+<path d="M302 196H378" stroke="#A68A5B" stroke-width="4"></path>
+<path d="M380 300V156L404 126H536L560 156V300Z" fill="{{f.achterhuis}}" stroke="#22281F" stroke-width="1.2" onClick="{{ pick.achterhuis }}" style="cursor: pointer"></path>
+<path d="M380 196H560M380 248H560" stroke="#22281F" stroke-width=".5" fill="none"></path>
+<path d="M80 300V340H560V300" fill="#E2DED2" stroke="#22281F" stroke-width=".8"></path>
+<text x="190" y="326" font-size="10" letter-spacing="2" text-anchor="middle" fill="#4A5047" font-family="Inter Tight, sans-serif">SOUTERRAIN</text>
+<rect x="560" y="250" width="290" height="50" fill="{{f.tuin}}" onClick="{{ pick.tuin }}" style="cursor: pointer"></rect>
+<circle cx="640" cy="262" r="22" fill="none" stroke="#22281F" stroke-width="1"></circle><path d="M640 284V300" stroke="#22281F"></path>
+<circle cx="760" cy="266" r="18" fill="none" stroke="#22281F" stroke-width="1"></circle><path d="M760 284V300" stroke="#22281F"></path>
+<path d="M860 300V258H950V300Z" fill="{{f.tuinhuis}}" stroke="#22281F" stroke-width="1.2" onClick="{{ pick.tuinhuis }}" style="cursor: pointer"></path>
+<path d="M888 258Q905 232 922 258" fill="{{f.tuinhuis}}" stroke="#22281F" stroke-width="1"></path>
+<path d="M0 300H1000" stroke="#22281F" stroke-width="1"></path>
+<text x="190" y="44" font-size="11" letter-spacing="2.4" text-anchor="middle" fill="#22281F" font-family="Inter Tight, sans-serif">VOORHUIS</text>
+<text x="340" y="356" font-size="11" letter-spacing="2.4" text-anchor="middle" fill="#22281F" font-family="Inter Tight, sans-serif">TRAPPENHUIS</text>
+<text x="470" y="110" font-size="11" letter-spacing="2.4" text-anchor="middle" fill="#22281F" font-family="Inter Tight, sans-serif">ACHTERHUIS</text>
+<text x="705" y="230" font-size="11" letter-spacing="2.4" text-anchor="middle" fill="#22281F" font-family="Inter Tight, sans-serif">TUIN</text>
+<text x="905" y="222" font-size="11" letter-spacing="2.4" text-anchor="middle" fill="#22281F" font-family="Inter Tight, sans-serif">TUINHUIS</text>
+</svg>
+<div role="tablist" aria-label="Delen van het huis" style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #CFC9BA; padding-bottom: 16px">
+<sc-for list="{{ parts }}" as="p" hint-placeholder-count="5">
+<sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><button role="tab" aria-selected="true" onClick="{{ p.pick }}" style="font: 500 15px 'Inter Tight', sans-serif; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #2E4034; background: #2E4034; color: #F5F2EB; cursor: pointer">{{ p.name }}</button></sc-if>
+<sc-if value="{{ p.off }}" hint-placeholder-val="{{ true }}"><button role="tab" aria-selected="false" onClick="{{ p.pick }}" style="font: 500 15px 'Inter Tight', sans-serif; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #CFC9BA; background: transparent; color: #2E4034; cursor: pointer">{{ p.name }}</button></sc-if>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+<img src="{{ cur.img }}" alt="{{ cur.alt }}" style="flex: 3 1 520px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px">
+<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #7D6230">{{ cur.label }}</span>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.1; color: #2E4034">{{ cur.title }}</h3>
+<p style="font-size: 17px; line-height: 1.7; color: #3E453B">{{ cur.text }}</p>
+<p style="font-size: 14px; color: #5E6459; border-top: 1px solid #CFC9BA; padding-top: 14px">{{ cur.fact }}</p>
+</div>
+</div>
+</section>
+
+<!-- Beeldmoment: trappenhuis over de volle breedte -->
+<section style="position: relative">
+<img src="@@ins009" alt="Het trappenhuis met de marmeren trap en de vergulde boog" style="width: 100%; height: clamp(420px, 56vw, 800px); object-fit: cover">
+</section>
+<section style="max-width: 1312px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 48px) 104px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 36px; color: #2E4034">Licht van boven</h2>
+<p style="font-size: 16px; line-height: 1.65; color: #3E453B; max-width: 560px">Door een beschilderd glazen dak stroomt het daglicht binnen. Een marmeren trap en een vergulde boog leiden naar de zalen van het achterhuis.</p>
+</section>
+
+<!-- Cijfers in groen rustmoment -->
+<section style="background: #DCE1D8">
+<div style="max-width: 1312px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; color: #2E4034">1.071 m²</span><span style="font-size: 14px; color: #3E453B">gebruiksoppervlak</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; color: #2E4034">554 m²</span><span style="font-size: 14px; color: #3E453B">perceel, eigen grond</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; color: #2E4034">ca. 200 m²</span><span style="font-size: 14px; color: #3E453B">besloten tuin</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; color: #2E4034">Op aanvraag</span><span style="font-size: 14px; color: #3E453B">vraagprijs</span></div>
+</div>
+</section>
+
+<!-- Drie ingangen -->
+<section style="max-width: 1312px; margin: 0 auto; padding: 104px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 56px">
+<a href="Geschiedenis-tijdlijn.dc.html" style="text-decoration: none; color: #22281F; display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: center">
+<img src="@@ins050" alt="" style="flex: 1 1 360px; min-width: 0; max-width: 520px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px">
+<span style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px"><span style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #7D6230">GESCHIEDENIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 44px; line-height: 1.1; color: #2E4034">Een tsaar boven de deur</span><span style="font-size: 17px; line-height: 1.7; color: #3E453B">In december 1716 was Peter de Grote te gast bij koopman Christoffel Brants. De buste boven de tuindeur zou hem voorstellen.</span><span style="font-weight: 500; color: #2E4034; text-decoration: underline; text-underline-offset: 5px">Vier eeuwen in het huis</span></span>
+</a>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<a href="Rond-rondgang.dc.html" style="position: relative; text-decoration: none; border-radius: 6px; overflow: hidden; display: block"><img src="@@ins043" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover"><span style="position: absolute; left: 0; right: 0; bottom: 0; background: #2E4034; color: #F5F2EB; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 500"><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500">Loop door het huis in 360°</span><span aria-hidden="true">→</span></span></a>
+<a href="Fotos-per-ruimte.dc.html" style="position: relative; text-decoration: none; border-radius: 6px; overflow: hidden; display: block"><img src="@@ins048" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover"><span style="position: absolute; left: 0; right: 0; bottom: 0; background: #2E4034; color: #F5F2EB; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 500"><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500">Alle foto’s</span><span aria-hidden="true">→</span></span></a>
+</div>
+</section>
+%%INC:foot%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { part: 'achterhuis' }; }
+  renderVals() {
+    const D = {
+      voorhuis: { name: 'Voorhuis', label: '01 · VOORHUIS · 1634', title: 'Aan de gracht', img: '@@ins092', alt: 'De gang met marmer in het voorhuis', text: 'Binnenkomen doe je via een stenen bordes en een hal met marmer en een eikenhouten trap. Het voorhuis is ingericht als kantoorruimten op vijf lagen, met uitzicht op het water.', fact: 'Kantoor ca. 503 m² VVO · deels direct beschikbaar' },
+      trappenhuis: { name: 'Trappenhuis', label: '02 · TRAPPENHUIS', title: 'Licht van boven', img: '@@ins038', alt: 'Het beschilderde glazen dak boven het trappenhuis', text: 'Tussen voor- en achterhuis valt het daglicht door een beschilderd glazen dak. Een marmeren trap en een vergulde boog leiden naar de zalen.', fact: 'Verbindt voorhuis en achterhuis op alle lagen' },
+      achterhuis: { name: 'Achterhuis', label: '03 · ACHTERHUIS · 1761', title: 'Aan de tuin', img: '@@ins043', alt: 'Een van de twee zalen uit 1761', text: 'Het achterhuis is het woonhuis. In het souterrain liggen keuken en woonkamer aan de tuin, op de belétage twee zalen uit 1761 met stucwerk, marmeren schouwen en vergulde spiegellijsten.', fact: 'Wonen ca. 447 m² GO · dakterras ca. 32 m²' },
+      tuin: { name: 'Tuin', label: '04 · TUIN', title: 'De besloten kant van de stad', img: '@@ins049', alt: 'De tuin met het tuinhuis', text: 'Achter het huis ligt een tuin van circa 200 m², ruim anderhalf keer zo breed als de gevel aan de gracht. Hier valt de stad weg.', fact: 'Tuin ca. 200 m² · perceel 554 m², eigen grond' },
+      tuinhuis: { name: 'Tuinhuis', label: '05 · TUINHUIS · 1712', title: 'Een koepel aan het eind', img: '@@ins053', alt: 'De gestucte koepel in het tuinhuis', text: 'Aan het eind staat het tuinhuis uit 1712, over de volle breedte van de tuin. Binnen een achtkantige kamer onder een gestucte koepel en twee zijkamers.', fact: 'Tuinhuis ca. 40,6 m²' }
+    };
+    const keys = Object.keys(D), cur = D[this.state.part];
+    const pick = {}, f = {};
+    keys.forEach(k => { pick[k] = () => this.setState({ part: k }); f[k] = k === this.state.part ? '#E3D3AE' : (k === 'tuin' ? '#E4E9DF' : '#ECE8DE'); });
+    const parts = keys.map(k => ({ name: D[k].name, on: k === this.state.part, off: k !== this.state.part, pick: pick[k] }));
+    return { cur, pick, f, parts };
+  }
+}
+</script>
+</body>
+</html>

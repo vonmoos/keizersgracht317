@@ -1,0 +1,20 @@
+{
+  "name": "keizersgracht317",
+  "version": "1.0.0",
+  "description": "Website De Wildeman, Keizersgracht 317",
+  "scripts": {
+    "build": "python3 tools/build_site.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vonmoos/keizersgracht317.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vonmoos/keizersgracht317/issues"
+  },
+  "homepage": "https://github.com/vonmoos/keizersgracht317#readme",
+  "devDependencies": {
+    "linkedom": "^0.18.15"
+  },
+  "private": true
+}

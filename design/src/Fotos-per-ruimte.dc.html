@@ -1,0 +1,50 @@
+%%HEAD:Fotogalerij · per ruimte%%
+<div style="background: #F5F2EB; color: #22281F; font-family: 'Inter Tight', sans-serif; min-width: 320px">
+%%NAV:Foto:light%%
+
+<section class="r-pt-s" style="max-width: 1312px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 48px) 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; letter-spacing: .2em; font-weight: 600; color: #7D6230">FOTOGALERIJ</span>
+<h1 class="r-h1" style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1.05; color: #2E4034">Het huis in beeld</h1>
+</div>
+
+</section>
+
+<!-- Filter -->
+<div style="position: sticky; top: 0; z-index: 3; background: #F5F2EB; border-bottom: 1px solid #CFC9BA">
+<div class="r-chips" role="group" aria-label="Filter op ruimte" style="max-width: 1312px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="7">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="font: 500 14px 'Inter Tight', sans-serif; min-height: 40px; padding: 0 14px; border-radius: 6px; cursor: pointer; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.name }} <span style="opacity: .7; font-weight: 400">{{ c.n }}</span></button>
+</sc-for>
+</div>
+</div>
+
+<!-- Raster met eigen verhoudingen -->
+<section class="r-pb" style="max-width: 1312px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 48px) 104px">
+<div class="r-cols" style="columns: 3 300px; column-gap: 16px">
+<sc-for list="{{ shown }}" as="p" hint-placeholder-count="9">
+<a href="{{ p.href }}" style="display: block; break-inside: avoid; margin-bottom: 20px; text-decoration: none; color: #22281F">
+<img data-small loading="lazy" src="{{ p.src }}" alt="{{ p.cap }}" style="width: 100%; height: auto; aspect-ratio: {{ p.r }}; border-radius: 6px; background: #ECE8DE">
+<span style="display: block; padding-top: 8px; font-size: 13px; color: #5E6459">{{ p.cap }}</span>
+</a>
+</sc-for>
+</div>
+<p style="margin-top: 24px; font-size: 13px; color: #5E6459">Archiefbeelden: Stadsarchief Amsterdam.</p>
+</section>
+%%INC:foot%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":14594}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'alles' }; }
+  renderVals() {
+    const P = %%PHOTOS%%;
+    const C = [['alles', 'Alles'], ['buiten', 'Gevel en gracht'], ['voorhuis', 'Voorhuis'], ['trappenhuis', 'Trappenhuis'], ['achterhuis', 'Achterhuis'], ['tuin', 'Tuin en tuinhuis'], ['details', 'Details'], ['archief', 'Archief']];
+    const cats = C.map(([id, name]) => { const on = id === this.state.cat; return { name, n: id === 'alles' ? P.length : P.filter(p => p.cat === id).length, pressed: on ? 'true' : 'false', bg: on ? '#2E4034' : 'transparent', fg: on ? '#F5F2EB' : '#2E4034', bd: on ? '#2E4034' : '#CFC9BA', pick: () => this.setState({ cat: id }) }; });
+    const shown = (this.state.cat === 'alles' ? P : P.filter(p => p.cat === this.state.cat)).map(p => ({ ...p, href: 'Fotos-lightbox.dc.html?i=' + P.indexOf(p) }));
+    return { cats, shown };
+  }
+}
+</script>
+</body>
+</html>

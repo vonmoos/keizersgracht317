@@ -1,0 +1,26 @@
+<dialog id="aanvraag" class="fx" aria-labelledby="fx-title">
+<form id="fx-form" novalidate>
+<div class="fx-head">
+<span class="fx-label" id="fx-label">BEZICHTIGING OP AFSPRAAK</span>
+<button type="button" class="fx-close" data-fx-close aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<h2 id="fx-title" class="fx-title">Plan een bezichtiging</h2>
+<p class="fx-intro" id="fx-intro">Laat uw gegevens achter. Iddo Brouwer van Makelaars Anno Nu neemt contact met u op voor een afspraak.</p>
+<div class="fx-fields">
+<label class="fx-f"><span>Naam</span><input name="naam" autocomplete="name" required></label>
+<label class="fx-f"><span>E-mailadres</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+<label class="fx-f"><span>Telefoon <em>(niet verplicht)</em></span><input name="telefoon" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label class="fx-f fx-only-b"><span>Bericht <em>(niet verplicht)</em></span><textarea name="bericht" rows="3" placeholder="Bijvoorbeeld uw voorkeur voor dag of tijd"></textarea></label>
+<label class="fx-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="fx-check"><input type="checkbox" name="akkoord" required><span>Ik ga ermee akkoord dat mijn gegevens worden doorgestuurd naar Makelaars Anno Nu. Zie <a href="/privacy/" target="_blank" rel="noopener">privacy</a>.</span></label>
+<div id="fx-turnstile"></div>
+</div>
+<p class="fx-error" id="fx-error" role="alert" hidden></p>
+<button type="submit" class="fx-submit" id="fx-submit">Versturen</button>
+<div class="fx-done" id="fx-done" hidden>
+<p class="fx-done-t" id="fx-done-t">Dank u wel.</p>
+<p class="fx-done-p" id="fx-done-p"></p>
+<a class="fx-submit fx-dl" id="fx-dl" href="#" download hidden>Download de brochure (pdf)</a>
+</div>
+</form>
+</dialog>
