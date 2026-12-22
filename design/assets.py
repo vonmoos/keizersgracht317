@@ -34,3 +34,5 @@ A.update({'tuinhuis_nu':'021634e7aeccdcb2a6a4378caadce0f0'})
 A.update({'ins004': '1a1ac3f5e8cc8e3bde9d830c8878ed7b'})
 
 A.update(zij_strak='c6ab00a82a8f9cda5198745f672d7937')
+
+A.update(lagen='e5c63df217f4d9da094168b73352c9b1')
