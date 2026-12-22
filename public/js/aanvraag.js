@@ -30,10 +30,10 @@
 
   function open(m) {
     mode = m; var t = TEXT[m];
-    $('fx-label').textContent = t.label; $('fx-title').textContent = t.title; $('fx-intro').textContent = t.intro;
+    $('fx-title').textContent = t.title; $('fx-intro').textContent = t.intro;
     $('fx-submit').textContent = t.submit;
     dlg.classList.toggle('fx-brochure', m !== 'bezichtiging');
-    form.classList.remove('fx-is-done'); $('fx-done').hidden = true; $('fx-submit').hidden = false; $('fx-error').hidden = true;
+    form.classList.remove('fx-is-done'); $('fx-done').hidden = true; $('fx-submit').hidden = false; $('fx-submit').style.display = ''; $('fx-error').hidden = true;
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     loadTurnstile(renderWidget);
     setTimeout(function () { var f = form.querySelector('input[name=naam]'); if (f) f.focus(); }, 30);
@@ -87,7 +87,7 @@
         busy = false; btn.disabled = false; btn.textContent = TEXT[mode].submit;
         freshCheck(); // elke code is maar één keer geldig
         if (!res.ok || !res.j.ok) { fail((res.j && res.j.error) || 'Het versturen is niet gelukt. Probeer het later opnieuw.'); return; }
-        form.classList.add('fx-is-done'); btn.hidden = true; $('fx-done').hidden = false;
+        form.classList.add('fx-is-done'); btn.hidden = true; btn.style.display = 'none'; $('fx-done').hidden = false;
         if (mode === 'brochure') {
           $('fx-done-t').textContent = 'Dank u wel, ' + naam.split(' ')[0] + '.';
           $('fx-done-p').textContent = 'De brochure staat voor u klaar.';
