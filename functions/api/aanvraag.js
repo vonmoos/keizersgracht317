@@ -37,28 +37,35 @@ export async function onRequestPost({ request, env }) {
     const ip = request.headers.get('CF-Connecting-IP'); if (ip) form.append('remoteip', ip);
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
     const v = await r.json().catch(() => ({}));
-    if (!v.success) return json({ ok: false, error: 'De controle tegen spam is niet gelukt. Probeer het opnieuw.' }, 400);
+    if (!v.success) {
+      console.log('Turnstile geweigerd', JSON.stringify(v['error-codes'] || []), v.hostname || '');
+      return json({ ok: false, error: 'De controle tegen spam is niet gelukt. Probeer het opnieuw.' }, 400);
+    }
   }
 
   const when = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Amsterdam' }).format(new Date());
-  const subject = {
-    brochure: `Brochure gedownload: ${naam} · De Wildeman`,
-    onderzoek: `Aanvraag bouwhistorisch onderzoek: ${naam} · De Wildeman`,
-    bezichtiging: `Aanvraag bezichtiging: ${naam} · De Wildeman`
-  }[type];
-  const intro = {
-    brochure: 'Via keizersgracht317.nl is de brochure van De Wildeman gedownload door:',
-    onderzoek: 'Via keizersgracht317.nl is het bouwhistorisch onderzoek (VIS Architecten, 2019) aangevraagd door:',
-    bezichtiging: 'Via keizersgracht317.nl is een bezichtiging van De Wildeman aangevraagd door:'
-  }[type];
-  const rows = [['Naam', naam], ['E-mail', email], ['Telefoon', telefoon || '—']];
-  if (type === 'bezichtiging') rows.push(['Bericht', bericht || '—']);
-  rows.push(['Moment', when]);
-  const text = intro + '\n\n' + rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nU kunt deze e-mail direct beantwoorden om contact op te nemen.';
-  const htmlBody = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#22281F;line-height:1.5">
-<p>${esc(intro)}</p>
-<table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="color:#7D6230;vertical-align:top">${esc(k)}</td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>
-<p style="color:#5E6459;font-size:13px">U kunt deze e-mail direct beantwoorden om contact op te nemen.</p></div>`;
+  // korte, duidelijke kop: wat er is gebeurd, en van wie
+  const kop = { brochure: 'Brochure gedownload', onderzoek: 'Onderzoek aangevraagd', bezichtiging: 'Bezichtiging aangevraagd' }[type];
+  const subject = `${kop} · ${naam}`;
+  const rows = [['Naam', esc(naam)], ['E-mail', `<a href="mailto:${esc(email)}" style="color:#2E4034">${esc(email)}</a>`]];
+  if (telefoon) rows.push(['Telefoon', `<a href="tel:${esc(telefoon.replace(/[^+0-9]/g, ''))}" style="color:#2E4034">${esc(telefoon)}</a>`]);
+  if (type === 'bezichtiging' && bericht) rows.push(['Bericht', esc(bericht).replace(/\n/g, '<br>')]);
+  const text = `${kop}\n\nNaam: ${naam}\nE-mail: ${email}` + (telefoon ? `\nTelefoon: ${telefoon}` : '')
+    + (type === 'bezichtiging' && bericht ? `\nBericht: ${bericht}` : '')
+    + `\n\nVia keizersgracht317.nl, ${when}. Antwoorden op deze e-mail gaan naar de aanvrager.`;
+  const SERIF = "'Cormorant Garamond',Georgia,'Times New Roman',serif", SANS = "'Inter Tight','Helvetica Neue',Arial,sans-serif";
+  const voornaam = naam.split(' ')[0];
+  const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('De Wildeman, Keizersgracht 317')}`;
+  const htmlBody = `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#F5F2EB">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F2EB"><tr><td align="center" style="padding:40px 16px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:560px;max-width:100%">
+<tr><td align="center" style="padding-bottom:28px"><div style="font:500 20px/1 ${SERIF};letter-spacing:.32em;color:#2E4034">DE WILDEMAN</div>
+<div style="margin:14px auto 0;width:48px;height:1px;background:#A68A5B;line-height:1px;font-size:0">&nbsp;</div></td></tr>
+<tr><td align="center" style="padding-bottom:28px;font:500 34px/1.15 ${SERIF};color:#2E4034">${kop}</td></tr>
+<tr><td style="background:#ECE8DE;border-radius:8px;padding:24px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;width:96px;vertical-align:top;font:400 14px/1.6 ${SANS};color:#5E6459">${k}</td><td style="padding:6px 0;vertical-align:top;font:500 15px/1.6 ${SANS};color:#22281F">${v}</td></tr>`).join('')}</table></td></tr>
+<tr><td align="center" style="padding:28px 0 36px"><a href="${esc(mailto)}" style="display:inline-block;padding:14px 24px;background:#2E4034;border-radius:6px;font:500 15px/1 ${SANS};color:#F5F2EB;text-decoration:none">Mail ${esc(voornaam)}</a></td></tr>
+<tr><td align="center" style="border-top:1px solid #CFC9BA;padding-top:18px;font:400 13px/1.6 ${SANS};color:#5E6459">Via keizersgracht317.nl, ${esc(when)}.<br>Antwoorden op deze e-mail gaan naar de aanvrager.</td></tr>
+</table></td></tr></table></body></html>`;
 
   let sent = false;
   if (env.RESEND_API_KEY && env.MAIL_TO && env.MAIL_FROM) {

@@ -6,7 +6,7 @@
   if (!dlg) return;
   var form = document.getElementById('fx-form');
   var $ = function (id) { return document.getElementById(id); };
-  var mode = 'bezichtiging', widget = null, tsLoaded = false;
+  var mode = 'bezichtiging', widget = null, tsLoaded = false, busy = false;
   var TEXT = {
     bezichtiging: { label: 'BEZICHTIGING OP AFSPRAAK', title: 'Plan een bezichtiging', intro: 'Laat uw gegevens achter. Iddo Brouwer van Makelaars Anno Nu neemt contact met u op voor een afspraak.', submit: 'Versturen' },
     brochure: { label: 'BROCHURE', title: 'Download de brochure', intro: 'Vul uw gegevens in, dan kunt u de brochure meteen downloaden.', submit: 'Naar de brochure' },
@@ -55,27 +55,38 @@
 
   function fail(msg) { var el = $('fx-error'); el.textContent = msg; el.hidden = false; }
 
+  // wacht kort op een verse spamcontrole-code (de controle loopt op de achtergrond)
+  function getToken(cb) {
+    if (!key || !window.turnstile || widget === null) return cb('');
+    var t0 = Date.now();
+    (function poll() {
+      var t = ''; try { t = window.turnstile.getResponse(widget) || ''; } catch (e) {}
+      if (t || Date.now() - t0 > 8000) return cb(t);
+      setTimeout(poll, 200);
+    })();
+  }
+  function freshCheck() { if (widget !== null && window.turnstile) { try { window.turnstile.reset(widget); } catch (e) {} } }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (busy) return;
     $('fx-error').hidden = true;
     var d = new FormData(form);
     var naam = (d.get('naam') || '').trim(), email = (d.get('email') || '').trim();
     if (!naam) return fail('Vul uw naam in.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Vul een geldig e-mailadres in.');
     if (!d.get('akkoord')) return fail('Geef aan dat uw gegevens mogen worden doorgestuurd.');
-    var token = '';
-    if (key && window.turnstile && widget !== null) {
-      token = window.turnstile.getResponse(widget) || '';
-      if (!token) return fail('Even geduld: de controle tegen spam is nog bezig. Probeer het zo opnieuw.');
-    }
-    var btn = $('fx-submit'); btn.disabled = true; btn.textContent = 'Bezig…';
+    var btn = $('fx-submit'); busy = true; btn.disabled = true; btn.textContent = 'Bezig…';
+    getToken(function (token) {
+    if (key && !token) { busy = false; btn.disabled = false; btn.textContent = TEXT[mode].submit; freshCheck(); return fail('De controle tegen spam duurt langer dan normaal. Probeer het zo nog een keer.'); }
     fetch('/api/aanvraag', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: mode, naam: naam, email: email, telefoon: d.get('telefoon') || '', bericht: mode === 'bezichtiging' ? (d.get('bericht') || '') : '', website: d.get('website') || '', akkoord: true, token: token, pagina: location.pathname })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        btn.disabled = false; btn.textContent = TEXT[mode].submit;
-        if (!res.ok || !res.j.ok) { fail((res.j && res.j.error) || 'Het versturen is niet gelukt. Probeer het later opnieuw.'); if (widget !== null && window.turnstile) window.turnstile.reset(widget); return; }
+        busy = false; btn.disabled = false; btn.textContent = TEXT[mode].submit;
+        freshCheck(); // elke code is maar één keer geldig
+        if (!res.ok || !res.j.ok) { fail((res.j && res.j.error) || 'Het versturen is niet gelukt. Probeer het later opnieuw.'); return; }
         form.classList.add('fx-is-done'); btn.hidden = true; $('fx-done').hidden = false;
         if (mode === 'brochure') {
           $('fx-done-t').textContent = 'Dank u wel, ' + naam.split(' ')[0] + '.';
@@ -91,6 +102,7 @@
           $('fx-dl').hidden = true;
         }
       })
-      .catch(function () { btn.disabled = false; btn.textContent = TEXT[mode].submit; fail('Het versturen is niet gelukt. Controleer uw verbinding en probeer het opnieuw.'); });
+      .catch(function () { busy = false; btn.disabled = false; btn.textContent = TEXT[mode].submit; freshCheck(); fail('Het versturen is niet gelukt. Controleer uw verbinding en probeer het opnieuw.'); });
+    });
   });
 })();
