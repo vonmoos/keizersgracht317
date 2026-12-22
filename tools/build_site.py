@@ -121,5 +121,24 @@ def main():
         print(dst, len(page))
 
 
+def bust():
+    """Zet achter elk script en stylesheet een versie (?v=...), zodat browsers na een
+    nieuwe versie nooit oude scripts combineren met nieuwe pagina's."""
+    import hashlib
+    def ver(path):
+        f = os.path.join(PUB, path.lstrip('/'))
+        return hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] if os.path.exists(f) else None
+    for dp, _, fs in os.walk(PUB):
+        for fn in fs:
+            if not fn.endswith('.html'): continue
+            f = os.path.join(dp, fn); s = open(f).read()
+            def rep(m):
+                v = ver(m.group(2))
+                return f'{m.group(1)}="{m.group(2)}?v={v}"' if v else m.group(0)
+            t = re.sub(r'(src|href)="(/(?:js|css)/[^"?]+)"', rep, s)
+            if t != s: open(f, 'w').write(t)
+
+
 if __name__ == '__main__':
     main()
+    bust()
