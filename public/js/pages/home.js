@@ -13,7 +13,7 @@ class Component extends DCLogic {
     });
   }
 
-  constructor(p) { super(p); this.state = { paused: false }; }
+  constructor(p) { super(p); this.state = { paused: false, solid: false }; }
   componentDidMount() {
     try {
       const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,14 +21,17 @@ class Component extends DCLogic {
       this.onMq = (e) => this.setState({ paused: e.matches });
       mq.addEventListener('change', this.onMq); this.mq = mq;
     } catch (e) {}
+    this.onScroll = () => { const h = document.querySelector('.r-hero'); const lim = h ? h.offsetHeight - 80 : 400; const s = window.scrollY > lim; if (s !== this.state.solid) this.setState({ solid: s }); };
+    try { window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll(); } catch (e) {}
     this.kick();
   }
   componentDidUpdate() { this.kick(); }
-  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); } catch (e) {} }
+  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); window.removeEventListener('scroll', this.onScroll); } catch (e) {} }
   kick() { const v = document.getElementById('hero-video'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
   _rv() {
     const paused = this.state.paused;
-    return { paused, playing: !paused, toggle: () => this.setState({ paused: !paused }) };
+    const solid = this.state.solid;
+    return { paused, playing: !paused, toggle: () => this.setState({ paused: !paused }), hdrBg: solid ? '#2E4034' : 'transparent', hdrShadow: solid ? '0 1px 12px rgba(20,28,22,.22)' : 'none' };
   }
 }
 

@@ -39,7 +39,8 @@ def nav(m):
 </div>
 </details>'''
 
-    return f'''<header style="border-bottom: 1px solid {bd}; position: relative; z-index: 30">
+    stick=('position: relative' if tone=='dark' else 'position: sticky; top: 0; background: #F5F2EB')
+    return f'''<header style="border-bottom: 1px solid {bd}; {stick}; z-index: 30">
 <div class="r-hdr" style="max-width: 1312px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
 <a href="Main.dc.html" style="font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: .3em; color: {fg}; text-decoration: none; white-space: nowrap">DE WILDEMAN</a>
 <nav class="r-desk" aria-label="Hoofdmenu" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 14px; font-weight: 500">{links}</nav>

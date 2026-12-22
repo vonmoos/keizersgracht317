@@ -10,7 +10,7 @@
 .tgrid{max-width:1312px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(300px,368px) minmax(0,1fr);gap:72px;align-items:start}
 .tstage{display:flex;align-items:center;gap:20px}
 .tbox{position:relative;flex:1 1 auto;min-width:0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-.tbox>img{max-width:100%;max-height:100%;border-radius:6px;display:block}
+.tbox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .tarrow:hover{background:#2E4034!important;color:#F5F2EB!important}
 @media (max-width: 980px){.tgrid{grid-template-columns:1fr;gap:40px}.tstage{gap:10px}.tarrow{width:44px!important;height:44px!important}}
 @media (max-width: 760px){
@@ -113,7 +113,10 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { zone: 'a0', i: 0, mode: 'foto' }; }
 
   // ---- 360°: equirectangulaire foto op een bol (WebGL), slepen om rond te kijken ----
-  componentDidMount() { this.syncPano(); }
+  componentDidMount() {
+    try { const q = new URLSearchParams(location.search).get('plek'); if (['gevel', 'v0', 'v1', 'v2', 'v3', 'v4', 'tro', 'tr', 'a0', 'as', 'a1', 'a2', 'ad', 'tuin', 'th'].indexOf(q) >= 0) this.setState({ zone: q, i: 0, mode: '360' }); } catch (e) {}
+    this.syncPano();
+  }
   componentDidUpdate() { this.syncPano(); }
   componentWillUnmount() { if (this.pv) this.pv.destroy(); this.pv = null; }
   panoTurn(d) { if (this.pv) this.pv.turn(d); }

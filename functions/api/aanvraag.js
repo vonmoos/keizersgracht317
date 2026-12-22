@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: POST /api/aanvraag
-// Stuurt een aanvraag (bezichtiging of brochure) per e-mail naar de makelaar.
+// Stuurt een aanvraag (bezichtiging, brochure of bouwhistorisch onderzoek) per e-mail naar de makelaar.
 //
 // Instellingen (Cloudflare Pages → Settings → Variables and Secrets):
 //   MAIL_TO            e-mailadres van de makelaar (ontvanger)
@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
   // honeypot: mensen vullen dit veld niet in
   if (b.website) return json({ ok: true, download: env.BROCHURE_URL || '' });
 
-  const type = b.type === 'brochure' ? 'brochure' : 'bezichtiging';
+  const type = ['brochure', 'onderzoek'].includes(b.type) ? b.type : 'bezichtiging';
   const naam = clean(b.naam, 120);
   const email = clean(b.email, 200);
   const telefoon = clean(b.telefoon, 40);
@@ -41,12 +41,16 @@ export async function onRequestPost({ request, env }) {
   }
 
   const when = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Amsterdam' }).format(new Date());
-  const subject = type === 'brochure'
-    ? `Brochure gedownload: ${naam} · De Wildeman`
-    : `Aanvraag bezichtiging: ${naam} · De Wildeman`;
-  const intro = type === 'brochure'
-    ? 'Via keizersgracht317.nl is de brochure van De Wildeman gedownload door:'
-    : 'Via keizersgracht317.nl is een bezichtiging van De Wildeman aangevraagd door:';
+  const subject = {
+    brochure: `Brochure gedownload: ${naam} · De Wildeman`,
+    onderzoek: `Aanvraag bouwhistorisch onderzoek: ${naam} · De Wildeman`,
+    bezichtiging: `Aanvraag bezichtiging: ${naam} · De Wildeman`
+  }[type];
+  const intro = {
+    brochure: 'Via keizersgracht317.nl is de brochure van De Wildeman gedownload door:',
+    onderzoek: 'Via keizersgracht317.nl is het bouwhistorisch onderzoek (VIS Architecten, 2019) aangevraagd door:',
+    bezichtiging: 'Via keizersgracht317.nl is een bezichtiging van De Wildeman aangevraagd door:'
+  }[type];
   const rows = [['Naam', naam], ['E-mail', email], ['Telefoon', telefoon || '—']];
   if (type === 'bezichtiging') rows.push(['Bericht', bericht || '—']);
   rows.push(['Moment', when]);
@@ -73,7 +77,7 @@ export async function onRequestPost({ request, env }) {
     // de bezoeker krijgt de brochure ook als de mail even niet lukt
     return json({ ok: true, download: env.BROCHURE_URL || '' });
   }
-  if (!sent) return json({ ok: false, error: 'Het versturen is niet gelukt. Bel of mail Makelaars Anno Nu, dan plannen we de bezichtiging zo.' }, 502);
+  if (!sent) return json({ ok: false, error: 'Het versturen is niet gelukt. Bel of mail Makelaars Anno Nu.' }, 502);
   return json({ ok: true });
 }
 

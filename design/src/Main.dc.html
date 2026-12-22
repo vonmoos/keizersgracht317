@@ -9,11 +9,11 @@
 <img src="@@hero_poster" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 </sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(30,43,34,.72)"></div>
-<div style="position: relative; z-index: 30">%%NAV:Overzicht:dark%%</div>
+<div style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: {{ hdrBg }}; box-shadow: {{ hdrShadow }}; transition: background-color .35s ease, box-shadow .35s ease">%%NAV:Overzicht:dark%%</div>
 <div class="r-hero-c" style="position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; padding: 48px clamp(20px, 4vw, 48px) 96px">
 <span style="font-size: 12px; letter-spacing: .34em; color: #E4E0D4">TE KOOP · RIJKSMONUMENT</span>
 <h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(48px, 7.4vw, 112px); letter-spacing: .22em; line-height: 1; margin-right: -.22em">DE WILDEMAN</h1>
-<p style="font-size: 13px; letter-spacing: .34em; color: #E4E0D4">KEIZERSGRACHT 317 · AMSTERDAM</p>
+<p style="font-size: 13px; letter-spacing: .34em; color: #E4E0D4">KEIZERSGRACHT 317, AMSTERDAM</p>
 <div class="r-btns" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px">
 <a href="#contact" style="background: #F5F2EB; color: #2E4034; text-decoration: none; font-weight: 500; font-size: 15px; padding: 15px 24px; border-radius: 6px">Bezichtiging plannen</a>
 <a href="Rondleiding-paneel.dc.html" style="border: 1px solid rgba(245,242,235,.7); color: #F5F2EB; text-decoration: none; font-weight: 500; font-size: 15px; padding: 15px 24px; border-radius: 6px">Start de rondleiding</a>
@@ -73,10 +73,10 @@
 <p style="font-size: 16px; line-height: 1.65; color: #3E453B; max-width: 460px">Vanaf de gracht loopt het huis diep het bouwblok in. Aan de gracht wordt nu gewerkt, aan de tuin gewoond.</p>
 </div>
 <div class="r-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<a href="#" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins089" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">01 · VOORHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">Aan de gracht</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Kantoorruimten op vijf lagen met uitzicht op het water; ca. 503 m² VVO.</span></a>
-<a href="#" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins009" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">02 · TRAPPENHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">Licht van boven</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Een beschilderd glazen dak, een marmeren trap en een vergulde boog.</span></a>
-<a href="#" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins043" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">03 · ACHTERHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">Aan de tuin</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Het woonhuis, met twee zalen uit 1761 op de belétage; ca. 447 m² GO.</span></a>
-<a href="#" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins049" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">04 · TUIN EN TUINHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">De besloten kant</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Een tuin van ca. 200 m² met aan het eind het tuinhuis uit 1712.</span></a>
+<a href="Rondleiding-paneel.dc.html?plek=v0" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins089" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">01 · VOORHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">Aan de gracht</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Kantoorruimten op vijf lagen met uitzicht op het water; ca. 503 m² VVO.</span></a>
+<a href="Rondleiding-paneel.dc.html?plek=tr" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins009" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">02 · TRAPPENHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">Licht van boven</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Een beschilderd glazen dak, een marmeren trap en een vergulde boog.</span></a>
+<a href="Rondleiding-paneel.dc.html?plek=a0" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins043" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">03 · ACHTERHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">Aan de tuin</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Het woonhuis, met twee zalen uit 1761 op de belétage; ca. 447 m² GO.</span></a>
+<a href="Rondleiding-paneel.dc.html?plek=tuin" style="text-decoration: none; color: #22281F; display: flex; flex-direction: column; gap: 14px"><img src="@@ins049" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px"><span style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #7D6230">04 · TUIN EN TUINHUIS</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2E4034">De besloten kant</span><span style="font-size: 15px; line-height: 1.55; color: #3E453B">Een tuin van ca. 200 m² met aan het eind het tuinhuis uit 1712.</span></a>
 </div>
 </div>
 </section>
@@ -123,7 +123,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5950}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { paused: false }; }
+  constructor(p) { super(p); this.state = { paused: false, solid: false }; }
   componentDidMount() {
     try {
       const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -131,14 +131,17 @@ class Component extends DCLogic {
       this.onMq = (e) => this.setState({ paused: e.matches });
       mq.addEventListener('change', this.onMq); this.mq = mq;
     } catch (e) {}
+    this.onScroll = () => { const h = document.querySelector('.r-hero'); const lim = h ? h.offsetHeight - 80 : 400; const s = window.scrollY > lim; if (s !== this.state.solid) this.setState({ solid: s }); };
+    try { window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll(); } catch (e) {}
     this.kick();
   }
   componentDidUpdate() { this.kick(); }
-  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); } catch (e) {} }
+  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); window.removeEventListener('scroll', this.onScroll); } catch (e) {} }
   kick() { const v = document.getElementById('hero-video'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
   renderVals() {
     const paused = this.state.paused;
-    return { paused, playing: !paused, toggle: () => this.setState({ paused: !paused }) };
+    const solid = this.state.solid;
+    return { paused, playing: !paused, toggle: () => this.setState({ paused: !paused }), hdrBg: solid ? '#2E4034' : 'transparent', hdrShadow: solid ? '0 1px 12px rgba(20,28,22,.22)' : 'none' };
   }
 }
 </script>

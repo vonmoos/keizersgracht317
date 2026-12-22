@@ -30,3 +30,5 @@ A.update({'grachtenboek':'211b9ba3e4214e7433296c18e1057a3a'})
 A.update({'peter':'5db86cfeef0b1f7ded922f84b86fe4dd'})
 A.update({'mahler':'21c0494b94c166c7f3c968002b860fb2','programma1904':'2b731022919c4bcf72c30c2e34229b52'})
 A.update({'tuinhuis_nu':'021634e7aeccdcb2a6a4378caadce0f0'})
+
+A.update({'ins004': '1a1ac3f5e8cc8e3bde9d830c8878ed7b'})

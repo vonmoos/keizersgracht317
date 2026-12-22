@@ -1,5 +1,5 @@
-/* Formulier voor een bezichtiging of de brochure.
-   Links met href="#bezichtiging" of href="#brochure" openen het formulier. */
+/* Formulier voor een bezichtiging, de brochure of het bouwhistorisch onderzoek.
+   Links met href="#bezichtiging", "#brochure" of "#onderzoek" openen het formulier. */
 (function () {
   'use strict';
   var dlg = document.getElementById('aanvraag');
@@ -9,7 +9,8 @@
   var mode = 'bezichtiging', widget = null, tsLoaded = false;
   var TEXT = {
     bezichtiging: { label: 'BEZICHTIGING OP AFSPRAAK', title: 'Plan een bezichtiging', intro: 'Laat uw gegevens achter. Iddo Brouwer van Makelaars Anno Nu neemt contact met u op voor een afspraak.', submit: 'Versturen' },
-    brochure: { label: 'BROCHURE', title: 'Download de brochure', intro: 'Vul uw gegevens in, dan kunt u de brochure meteen downloaden.', submit: 'Naar de brochure' }
+    brochure: { label: 'BROCHURE', title: 'Download de brochure', intro: 'Vul uw gegevens in, dan kunt u de brochure meteen downloaden.', submit: 'Naar de brochure' },
+    onderzoek: { label: 'BOUWHISTORISCH ONDERZOEK', title: 'Vraag het onderzoek aan', intro: 'Laat uw gegevens achter. Iddo Brouwer van Makelaars Anno Nu stuurt u het bouwhistorisch onderzoek van VIS Architecten (2019) toe.', submit: 'Versturen' }
   };
   var key = (window.SITE && window.SITE.turnstileKey) || '';
 
@@ -31,7 +32,7 @@
     mode = m; var t = TEXT[m];
     $('fx-label').textContent = t.label; $('fx-title').textContent = t.title; $('fx-intro').textContent = t.intro;
     $('fx-submit').textContent = t.submit;
-    dlg.classList.toggle('fx-brochure', m === 'brochure');
+    dlg.classList.toggle('fx-brochure', m !== 'bezichtiging');
     form.classList.remove('fx-is-done'); $('fx-done').hidden = true; $('fx-submit').hidden = false; $('fx-error').hidden = true;
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     loadTurnstile(renderWidget);
@@ -40,15 +41,15 @@
   function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href="#bezichtiging"], a[href="#brochure"]');
+    var a = e.target.closest && e.target.closest('a[href="#bezichtiging"], a[href="#brochure"], a[href="#onderzoek"]');
     if (!a) return;
     e.preventDefault();
-    open(a.getAttribute('href') === '#brochure' ? 'brochure' : 'bezichtiging');
+    open(a.getAttribute('href').slice(1));
   });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg || (e.target.closest && e.target.closest('[data-fx-close]'))) close();
   });
-  if (location.hash === '#bezichtiging' || location.hash === '#brochure') {
+  if (TEXT[location.hash.slice(1)]) {
     window.addEventListener('load', function () { open(location.hash.slice(1)); });
   }
 
@@ -80,6 +81,10 @@
           $('fx-done-t').textContent = 'Dank u wel, ' + naam.split(' ')[0] + '.';
           $('fx-done-p').textContent = 'De brochure staat voor u klaar.';
           var dl = $('fx-dl'); dl.href = res.j.download; dl.hidden = false;
+        } else if (mode === 'onderzoek') {
+          $('fx-done-t').textContent = 'Dank u wel, ' + naam.split(' ')[0] + '.';
+          $('fx-done-p').textContent = 'Uw aanvraag is verstuurd. Iddo Brouwer stuurt u het onderzoek toe.';
+          $('fx-dl').hidden = true;
         } else {
           $('fx-done-t').textContent = 'Dank u wel, ' + naam.split(' ')[0] + '.';
           $('fx-done-p').textContent = 'Uw aanvraag is verstuurd. Iddo Brouwer neemt contact met u op om een afspraak te maken.';

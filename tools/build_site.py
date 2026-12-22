@@ -45,7 +45,7 @@ def blobs(s):
 
 def links(s):
     for f, r in ROUTES.items():
-        s = s.replace(f'"{f}"', f'"{r}"').replace(f"'{f}", f"'{r}")
+        s = s.replace(f'"{f}"', f'"{r}"').replace(f'"{f}?', f'"{r}?').replace(f'"{f}#', f'"{r}#').replace(f"'{f}", f"'{r}")
     s = s.replace('href="#contact"', 'href="#bezichtiging"').replace('href="#privacy"', 'href="/privacy/"')
     # taalkeuze komt later, met de Engelse versie
     s = re.sub(r'<span style="color: [^"]*; letter-spacing: \.08em"><a href="#"[^>]*>NL</a> / <a href="#"[^>]*>EN</a></span>\s*', '', s)

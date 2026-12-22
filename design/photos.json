@@ -1,1 +1,524 @@
-[{"src": "/_blob/92685fbe86271c8bace176fdc34876ad", "cat": "buiten", "cap": "De Wildeman aan de gracht", "r": 1.503}, {"src": "/_blob/091b5c960c68046e72ac9a100610e0a1", "cat": "buiten", "cap": "De gevel aan de Keizersgracht", "r": 1.5}, {"src": "/_blob/52e03ef89576f24fba3ef929f7925681", "cat": "buiten", "cap": "Bovenlicht boven de voordeur, nr. 317", "r": 1.499}, {"src": "/_blob/e2bacfb5065d81f7077c5a8ae83cfbf0", "cat": "buiten", "cap": "De Keizersgracht", "r": 1.5}, {"src": "/_blob/0ba93023bcb4b2699f82631a298f500c", "cat": "buiten", "cap": "De gevelrij aan de gracht", "r": 0.666}, {"src": "/_blob/ad44f40080c1e930fc4c7b068dda1c3e", "cat": "buiten", "cap": "De Keizersgracht", "r": 1.503}, {"src": "/_blob/34c591167efc2d1eb812505037801ed2", "cat": "buiten", "cap": "De gracht voor het huis", "r": 1.503}, {"src": "/_blob/86a666e2d83f1802ca18f9cc923b1f3b", "cat": "buiten", "cap": "In De 9 Straatjes", "r": 0.665}, {"src": "/_blob/7f7e4dc1ed83e058fc2dee95aa87eb1e", "cat": "voorhuis", "cap": "Kantoor aan de gracht met lange tafel", "r": 1.5}, {"src": "/_blob/8ca23d0cf281b1a3581f7eaa8a8e7f21", "cat": "voorhuis", "cap": "Kantoor aan de gracht", "r": 1.5}, {"src": "/_blob/e5d588fa83b799bcd5221e8772275cde", "cat": "voorhuis", "cap": "Werkplek bij de hoge ramen", "r": 1.5}, {"src": "/_blob/b6180a8284beb74c48881b475b269689", "cat": "voorhuis", "cap": "Zitbank in het raam", "r": 0.666}, {"src": "/_blob/fcb56f861d422cfe5ece504155d12f1a", "cat": "voorhuis", "cap": "Boekenkast", "r": 0.667}, {"src": "/_blob/602b61e2e9d0c09a63df9ece0ce9db32", "cat": "voorhuis", "cap": "De gang met marmer", "r": 1.5}, {"src": "/_blob/44e9d5ae58a8904161d435b63e617f56", "cat": "voorhuis", "cap": "Kantoor met planten", "r": 1.503}, {"src": "/_blob/f7ed5029206f11140c565c10c547c9d4", "cat": "voorhuis", "cap": "Werkkamer", "r": 0.665}, {"src": "/_blob/a2bd160c6f5e219e713e266dc1242d4e", "cat": "voorhuis", "cap": "Uitzicht op Felix Meritis", "r": 1.503}, {"src": "/_blob/bc2d579b1f49e9f13d912e80aafabb06", "cat": "voorhuis", "cap": "Kantoortuin", "r": 1.503}, {"src": "/_blob/37ff088d2865ef1116e3e90cd201893d", "cat": "voorhuis", "cap": "Kantoor met balken", "r": 1.503}, {"src": "/_blob/c001c695472f6c625f949e24c166ce40", "cat": "voorhuis", "cap": "Kantoor", "r": 1.503}, {"src": "/_blob/51543f55d16ace761f8349a222183963", "cat": "voorhuis", "cap": "Vergaderkamer met glazen wand", "r": 1.503}, {"src": "/_blob/3ba2f053bdc4d826612e2c75fbd8d919", "cat": "voorhuis", "cap": "Vergaderkamer", "r": 1.503}, {"src": "/_blob/c62e3b06f51460c660fdde05f92593a3", "cat": "voorhuis", "cap": "Kantoor onder de kap", "r": 1.503}, {"src": "/_blob/2c54795235b3d8b3dfa96f21c8b66b5f", "cat": "voorhuis", "cap": "Kantoor onder de balken", "r": 1.503}, {"src": "/_blob/0dbe6a2e21af11e43c76b03873c1dde4", "cat": "trappenhuis", "cap": "De hal met de eikenhouten trap", "r": 1.5}, {"src": "/_blob/c39329e2f524acb65d6c1bb448ea1fd7", "cat": "trappenhuis", "cap": "De hal", "r": 1.5}, {"src": "/_blob/be01285ea18e50a0dbd71ea9efb47449", "cat": "trappenhuis", "cap": "Gesneden trapleuning", "r": 0.665}, {"src": "/_blob/abaa007a76ab3b6e6c52029d192b7052", "cat": "trappenhuis", "cap": "Fonteintje bij de trap", "r": 0.665}, {"src": "/_blob/609c074ae3e32c0f4fc33987b9146b65", "cat": "trappenhuis", "cap": "Lichtkoepel boven de trap", "r": 1.5}, {"src": "/_blob/3d72853d11cad720780af103ee08ebff", "cat": "trappenhuis", "cap": "Het trappenhuis met de marmeren trap", "r": 1.5}, {"src": "/_blob/ebbaf80a668859cf2aa0531ec44694e1", "cat": "trappenhuis", "cap": "Trap en balustrade", "r": 0.666}, {"src": "/_blob/985e39ea5d5ea698a017aad1621c49d9", "cat": "trappenhuis", "cap": "Doorkijk naar beneden", "r": 0.666}, {"src": "/_blob/e63e8dbfab51f6486590dfe9bde218e7", "cat": "trappenhuis", "cap": "Vazen op de balustrade", "r": 0.665}, {"src": "/_blob/74b109cd8ee226253677ab86e0323c70", "cat": "trappenhuis", "cap": "Glazen kap en vergulde boog", "r": 0.665}, {"src": "/_blob/43ee56e19103b4dbd1a68590736d3a32", "cat": "trappenhuis", "cap": "Het beschilderde glazen dak", "r": 0.666}, {"src": "/_blob/2f4a21f8954cec9a04142a2d81fe222f", "cat": "trappenhuis", "cap": "Overloop", "r": 0.666}, {"src": "/_blob/e7eac3b2ee44f128ea2f6a15a84729c7", "cat": "trappenhuis", "cap": "Overloop met trap", "r": 0.666}, {"src": "/_blob/b289dae0a9db7e40544a82c5893a8b57", "cat": "trappenhuis", "cap": "Lichtkoepel boven de overloop", "r": 0.666}, {"src": "/_blob/8d4437108e78a3865774f738df42b7da", "cat": "trappenhuis", "cap": "Dakterras naast het glazen dak", "r": 1.499}, {"src": "/_blob/c0b14eaa6031626eade43488f40a38d4", "cat": "trappenhuis", "cap": "Dakterras", "r": 1.5}, {"src": "/_blob/2db8d738cb0c25eae4f597ea04904016", "cat": "trappenhuis", "cap": "Dakterras tussen de daken", "r": 1.5}, {"src": "/_blob/184ef9e30e0b7606878bde572a1bcb0c", "cat": "achterhuis", "cap": "Een van de zalen uit 1761", "r": 1.5}, {"src": "/_blob/95c4002b0f65b10c33cc7276c1e05441", "cat": "achterhuis", "cap": "Zaal uit 1761", "r": 1.5}, {"src": "/_blob/c62e38bd812b4784a27ce8414f1e539b", "cat": "achterhuis", "cap": "Schouw met penantspiegel", "r": 0.666}, {"src": "/_blob/9c1a47f5b1e4a7f5a0392ef8091194e0", "cat": "achterhuis", "cap": "Raam naar de tuin", "r": 0.666}, {"src": "/_blob/3b1949e7deccd1954f0852d4d9994463", "cat": "achterhuis", "cap": "Zaal met hoge ramen", "r": 0.667}, {"src": "/_blob/c66080cc63fe240865dfb50c2274a4c9", "cat": "achterhuis", "cap": "Hoog raam aan de tuin", "r": 0.666}, {"src": "/_blob/e91e5db945a7cfa9fa7aa0d73f6de63e", "cat": "achterhuis", "cap": "Zicht op de tuin", "r": 0.666}, {"src": "/_blob/803a921ff047a51a2313b3691691c66e", "cat": "achterhuis", "cap": "Deur met grauwtje", "r": 0.666}, {"src": "/_blob/57c7446859d28f873790ee3dfdf8f00e", "cat": "achterhuis", "cap": "Deur met stucwerk", "r": 0.666}, {"src": "/_blob/4dba5671da2f4b9917ed060e578bcd79", "cat": "achterhuis", "cap": "Grauwtje en kroonluchter", "r": 0.666}, {"src": "/_blob/30951025844e2d6e0a81b45e95d78608", "cat": "achterhuis", "cap": "Stucplafond met de vier seizoenen", "r": 0.667}, {"src": "/_blob/241bff3764f3dc73c72f0ef5ee97ce95", "cat": "achterhuis", "cap": "Vergulde boog naar het trappenhuis", "r": 0.666}, {"src": "/_blob/76df48c857fb0a1d489ea5defa99a5ca", "cat": "achterhuis", "cap": "Vergulde boog onder het glazen dak", "r": 0.667}, {"src": "/_blob/da3349db3fe833415a0e460eedd9192a", "cat": "achterhuis", "cap": "Werkkamer", "r": 1.5}, {"src": "/_blob/979dfbd71c358104167302cf68bc66cc", "cat": "achterhuis", "cap": "Kamer met kroonluchter", "r": 0.666}, {"src": "/_blob/bca6c09b1555509d944334e7fef4a905", "cat": "achterhuis", "cap": "Kamer met hoge ramen", "r": 0.666}, {"src": "/_blob/c4b9961102b240ee97703e7af9c330f0", "cat": "achterhuis", "cap": "Vaas in een rococo-kastnis", "r": 0.666}, {"src": "/_blob/f9b60bed68bf729db00bb3ae70ed5db1", "cat": "achterhuis", "cap": "Boekenkast met trapje", "r": 0.666}, {"src": "/_blob/979cc7ef796344d77ed60e0de5e40156", "cat": "achterhuis", "cap": "Woonkamer aan de tuin", "r": 1.5}, {"src": "/_blob/48ea543a43e9fa9160f5f5e8a4297a28", "cat": "achterhuis", "cap": "Woonkamer", "r": 1.5}, {"src": "/_blob/63c8997b0ec437e821304f4c78773dc8", "cat": "achterhuis", "cap": "Deur naar de tuin", "r": 1.503}, {"src": "/_blob/8922e64736d22dadaa4b8bfe0fdb8516", "cat": "achterhuis", "cap": "Keuken", "r": 1.503}, {"src": "/_blob/7e8e2ea4cd6f8a9605fa8fbd44b17169", "cat": "achterhuis", "cap": "Keuken met zicht op de tuin", "r": 1.503}, {"src": "/_blob/0f3cd7caf0aabf1d9dcc0ab8e035a4b7", "cat": "achterhuis", "cap": "Slaapkamer", "r": 1.5}, {"src": "/_blob/4941d71a92d4819423f5370e5d14bb20", "cat": "achterhuis", "cap": "Slaapkamer aan de tuin", "r": 1.5}, {"src": "/_blob/366d5add69fd05317c12ab711b9db8f5", "cat": "achterhuis", "cap": "Woonetage onder de kap", "r": 1.5}, {"src": "/_blob/14cfa1442b56e254d7b5799cc0889e62", "cat": "achterhuis", "cap": "Onder de kap", "r": 1.5}, {"src": "/_blob/d8df657b3238879071a6fd0a3a781394", "cat": "tuin", "cap": "Tuinpad naar het tuinhuis", "r": 1.503}, {"src": "/_blob/247dffcc77fad1b365d6df55fb31cbc2", "cat": "tuin", "cap": "Tuin met tuinhuis", "r": 1.503}, {"src": "/_blob/534f6a5949af3edb65ba33a434b7af94", "cat": "tuin", "cap": "Het tuinhuis uit 1712", "r": 1.503}, {"src": "/_blob/a6e5e113e9f51191d72bba5dc52cf803", "cat": "tuin", "cap": "Het tuinhuis", "r": 0.665}, {"src": "/_blob/ab93391f5d76619130e03c1a3b79cc63", "cat": "tuin", "cap": "Reliëf boven de deur van het tuinhuis", "r": 0.665}, {"src": "/_blob/bb798463a2e5a01bd11bdaa19869ad73", "cat": "tuin", "cap": "Achtergevel met tuinpad", "r": 0.665}, {"src": "/_blob/d8131cae2a39254d9908400d8ec6761f", "cat": "tuin", "cap": "Zonnewijzer voor de achtergevel", "r": 0.665}, {"src": "/_blob/087ea5e9ff8ef98c4d73d0da053527fc", "cat": "tuin", "cap": "Achtergevel vanuit de tuin", "r": 1.499}, {"src": "/_blob/ee7418ea2555193834e99ed18a6c75ae", "cat": "tuin", "cap": "Zicht op de tuin", "r": 1.499}, {"src": "/_blob/853fc0349a85b0f8bd35590256f13c54", "cat": "tuin", "cap": "Zijkamer van het tuinhuis", "r": 0.665}, {"src": "/_blob/8ac243b3e176cac9bde9508f030aa5a8", "cat": "tuin", "cap": "De koepelkamer", "r": 1.503}, {"src": "/_blob/2a6068f530b0dbef1ee28422ae29b356", "cat": "tuin", "cap": "De gestucte koepel", "r": 0.665}, {"src": "/_blob/8867914718c962c93bd87f8964b99548", "cat": "tuin", "cap": "Doorkijk in het tuinhuis", "r": 0.665}, {"src": "/_blob/7e6190ec8d0982b2e760c69815646326", "cat": "details", "cap": "Tekening aan de wand", "r": 0.665}, {"src": "/_blob/44ce6aab9ef5c9267691044cc69c84ef", "cat": "details", "cap": "Ingelijste tekening", "r": 0.665}, {"src": "/_blob/2c44a38e28f81a425f7a0f6427a505ba", "cat": "archief", "cap": "De attiek, archieffoto", "r": 1.498}, {"src": "/_blob/489bdfd56b1da839fd78be6584f7b9d2", "cat": "archief", "cap": "Grachtenboek, ca. 1768", "r": 0.897}, {"src": "/_blob/4942d492b75da8bfebcd6b62d6fbe023", "cat": "archief", "cap": "Tuinhuis, 1964", "r": 1.677}]
+[
+ {
+  "src": "/_blob/92685fbe86271c8bace176fdc34876ad",
+  "cat": "buiten",
+  "cap": "De Wildeman aan de gracht",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/1a1ac3f5e8cc8e3bde9d830c8878ed7b",
+  "cat": "buiten",
+  "cap": "De Wildeman vanaf de overkant",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/091b5c960c68046e72ac9a100610e0a1",
+  "cat": "buiten",
+  "cap": "De gevel aan de Keizersgracht",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/52e03ef89576f24fba3ef929f7925681",
+  "cat": "buiten",
+  "cap": "Bovenlicht boven de voordeur, nr. 317",
+  "r": 1.499
+ },
+ {
+  "src": "/_blob/e2bacfb5065d81f7077c5a8ae83cfbf0",
+  "cat": "buiten",
+  "cap": "De Keizersgracht",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/0ba93023bcb4b2699f82631a298f500c",
+  "cat": "buiten",
+  "cap": "De gevelrij aan de gracht",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/ad44f40080c1e930fc4c7b068dda1c3e",
+  "cat": "buiten",
+  "cap": "De Keizersgracht",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/34c591167efc2d1eb812505037801ed2",
+  "cat": "buiten",
+  "cap": "De gracht voor het huis",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/86a666e2d83f1802ca18f9cc923b1f3b",
+  "cat": "buiten",
+  "cap": "In De 9 Straatjes",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/7f7e4dc1ed83e058fc2dee95aa87eb1e",
+  "cat": "voorhuis",
+  "cap": "Kantoor aan de gracht met lange tafel",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/8ca23d0cf281b1a3581f7eaa8a8e7f21",
+  "cat": "voorhuis",
+  "cap": "Kantoor aan de gracht",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/e5d588fa83b799bcd5221e8772275cde",
+  "cat": "voorhuis",
+  "cap": "Werkplek bij de hoge ramen",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/b6180a8284beb74c48881b475b269689",
+  "cat": "voorhuis",
+  "cap": "Zitbank in het raam",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/fcb56f861d422cfe5ece504155d12f1a",
+  "cat": "voorhuis",
+  "cap": "Boekenkast",
+  "r": 0.667
+ },
+ {
+  "src": "/_blob/602b61e2e9d0c09a63df9ece0ce9db32",
+  "cat": "voorhuis",
+  "cap": "De gang met marmer",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/44e9d5ae58a8904161d435b63e617f56",
+  "cat": "voorhuis",
+  "cap": "Kantoor met planten",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/f7ed5029206f11140c565c10c547c9d4",
+  "cat": "voorhuis",
+  "cap": "Werkkamer",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/a2bd160c6f5e219e713e266dc1242d4e",
+  "cat": "voorhuis",
+  "cap": "Uitzicht op Felix Meritis",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/bc2d579b1f49e9f13d912e80aafabb06",
+  "cat": "voorhuis",
+  "cap": "Kantoortuin",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/37ff088d2865ef1116e3e90cd201893d",
+  "cat": "voorhuis",
+  "cap": "Kantoor met balken",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/c001c695472f6c625f949e24c166ce40",
+  "cat": "voorhuis",
+  "cap": "Kantoor",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/51543f55d16ace761f8349a222183963",
+  "cat": "voorhuis",
+  "cap": "Vergaderkamer met glazen wand",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/3ba2f053bdc4d826612e2c75fbd8d919",
+  "cat": "voorhuis",
+  "cap": "Vergaderkamer",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/c62e3b06f51460c660fdde05f92593a3",
+  "cat": "voorhuis",
+  "cap": "Kantoor onder de kap",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/2c54795235b3d8b3dfa96f21c8b66b5f",
+  "cat": "voorhuis",
+  "cap": "Kantoor onder de balken",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/0dbe6a2e21af11e43c76b03873c1dde4",
+  "cat": "trappenhuis",
+  "cap": "De hal met de eikenhouten trap",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/c39329e2f524acb65d6c1bb448ea1fd7",
+  "cat": "trappenhuis",
+  "cap": "De hal",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/be01285ea18e50a0dbd71ea9efb47449",
+  "cat": "trappenhuis",
+  "cap": "Gesneden trapleuning",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/abaa007a76ab3b6e6c52029d192b7052",
+  "cat": "trappenhuis",
+  "cap": "Fonteintje bij de trap",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/609c074ae3e32c0f4fc33987b9146b65",
+  "cat": "trappenhuis",
+  "cap": "Lichtkoepel boven de trap",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/3d72853d11cad720780af103ee08ebff",
+  "cat": "trappenhuis",
+  "cap": "Het trappenhuis met de marmeren trap",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/ebbaf80a668859cf2aa0531ec44694e1",
+  "cat": "trappenhuis",
+  "cap": "Trap en balustrade",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/985e39ea5d5ea698a017aad1621c49d9",
+  "cat": "trappenhuis",
+  "cap": "Doorkijk naar beneden",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/e63e8dbfab51f6486590dfe9bde218e7",
+  "cat": "trappenhuis",
+  "cap": "Vazen op de balustrade",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/74b109cd8ee226253677ab86e0323c70",
+  "cat": "trappenhuis",
+  "cap": "Glazen kap en vergulde boog",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/43ee56e19103b4dbd1a68590736d3a32",
+  "cat": "trappenhuis",
+  "cap": "Het beschilderde glazen dak",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/2f4a21f8954cec9a04142a2d81fe222f",
+  "cat": "trappenhuis",
+  "cap": "Overloop",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/e7eac3b2ee44f128ea2f6a15a84729c7",
+  "cat": "trappenhuis",
+  "cap": "Overloop met trap",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/b289dae0a9db7e40544a82c5893a8b57",
+  "cat": "trappenhuis",
+  "cap": "Lichtkoepel boven de overloop",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/8d4437108e78a3865774f738df42b7da",
+  "cat": "trappenhuis",
+  "cap": "Dakterras naast het glazen dak",
+  "r": 1.499
+ },
+ {
+  "src": "/_blob/c0b14eaa6031626eade43488f40a38d4",
+  "cat": "trappenhuis",
+  "cap": "Dakterras",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/2db8d738cb0c25eae4f597ea04904016",
+  "cat": "trappenhuis",
+  "cap": "Dakterras tussen de daken",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/184ef9e30e0b7606878bde572a1bcb0c",
+  "cat": "achterhuis",
+  "cap": "Een van de zalen uit 1761",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/95c4002b0f65b10c33cc7276c1e05441",
+  "cat": "achterhuis",
+  "cap": "Zaal uit 1761",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/c62e38bd812b4784a27ce8414f1e539b",
+  "cat": "achterhuis",
+  "cap": "Schouw met penantspiegel",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/9c1a47f5b1e4a7f5a0392ef8091194e0",
+  "cat": "achterhuis",
+  "cap": "Raam naar de tuin",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/3b1949e7deccd1954f0852d4d9994463",
+  "cat": "achterhuis",
+  "cap": "Zaal met hoge ramen",
+  "r": 0.667
+ },
+ {
+  "src": "/_blob/c66080cc63fe240865dfb50c2274a4c9",
+  "cat": "achterhuis",
+  "cap": "Hoog raam aan de tuin",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/e91e5db945a7cfa9fa7aa0d73f6de63e",
+  "cat": "achterhuis",
+  "cap": "Zicht op de tuin",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/803a921ff047a51a2313b3691691c66e",
+  "cat": "achterhuis",
+  "cap": "Deur met grauwtje",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/57c7446859d28f873790ee3dfdf8f00e",
+  "cat": "achterhuis",
+  "cap": "Deur met stucwerk",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/4dba5671da2f4b9917ed060e578bcd79",
+  "cat": "achterhuis",
+  "cap": "Grauwtje en kroonluchter",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/30951025844e2d6e0a81b45e95d78608",
+  "cat": "achterhuis",
+  "cap": "Stucplafond met de vier seizoenen",
+  "r": 0.667
+ },
+ {
+  "src": "/_blob/241bff3764f3dc73c72f0ef5ee97ce95",
+  "cat": "achterhuis",
+  "cap": "Vergulde boog naar het trappenhuis",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/76df48c857fb0a1d489ea5defa99a5ca",
+  "cat": "achterhuis",
+  "cap": "Vergulde boog onder het glazen dak",
+  "r": 0.667
+ },
+ {
+  "src": "/_blob/da3349db3fe833415a0e460eedd9192a",
+  "cat": "achterhuis",
+  "cap": "Werkkamer",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/979dfbd71c358104167302cf68bc66cc",
+  "cat": "achterhuis",
+  "cap": "Kamer met kroonluchter",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/bca6c09b1555509d944334e7fef4a905",
+  "cat": "achterhuis",
+  "cap": "Kamer met hoge ramen",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/c4b9961102b240ee97703e7af9c330f0",
+  "cat": "achterhuis",
+  "cap": "Vaas in een rococo-kastnis",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/f9b60bed68bf729db00bb3ae70ed5db1",
+  "cat": "achterhuis",
+  "cap": "Boekenkast met trapje",
+  "r": 0.666
+ },
+ {
+  "src": "/_blob/979cc7ef796344d77ed60e0de5e40156",
+  "cat": "achterhuis",
+  "cap": "Woonkamer aan de tuin",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/48ea543a43e9fa9160f5f5e8a4297a28",
+  "cat": "achterhuis",
+  "cap": "Woonkamer",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/63c8997b0ec437e821304f4c78773dc8",
+  "cat": "achterhuis",
+  "cap": "Deur naar de tuin",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/8922e64736d22dadaa4b8bfe0fdb8516",
+  "cat": "achterhuis",
+  "cap": "Keuken",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/7e8e2ea4cd6f8a9605fa8fbd44b17169",
+  "cat": "achterhuis",
+  "cap": "Keuken met zicht op de tuin",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/0f3cd7caf0aabf1d9dcc0ab8e035a4b7",
+  "cat": "achterhuis",
+  "cap": "Slaapkamer",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/4941d71a92d4819423f5370e5d14bb20",
+  "cat": "achterhuis",
+  "cap": "Slaapkamer aan de tuin",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/366d5add69fd05317c12ab711b9db8f5",
+  "cat": "achterhuis",
+  "cap": "Woonetage onder de kap",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/14cfa1442b56e254d7b5799cc0889e62",
+  "cat": "achterhuis",
+  "cap": "Onder de kap",
+  "r": 1.5
+ },
+ {
+  "src": "/_blob/d8df657b3238879071a6fd0a3a781394",
+  "cat": "tuin",
+  "cap": "Tuinpad naar het tuinhuis",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/247dffcc77fad1b365d6df55fb31cbc2",
+  "cat": "tuin",
+  "cap": "Tuin met tuinhuis",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/534f6a5949af3edb65ba33a434b7af94",
+  "cat": "tuin",
+  "cap": "Het tuinhuis uit 1712",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/a6e5e113e9f51191d72bba5dc52cf803",
+  "cat": "tuin",
+  "cap": "Het tuinhuis",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/ab93391f5d76619130e03c1a3b79cc63",
+  "cat": "tuin",
+  "cap": "Reliëf boven de deur van het tuinhuis",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/bb798463a2e5a01bd11bdaa19869ad73",
+  "cat": "tuin",
+  "cap": "Achtergevel met tuinpad",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/d8131cae2a39254d9908400d8ec6761f",
+  "cat": "tuin",
+  "cap": "Zonnewijzer voor de achtergevel",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/087ea5e9ff8ef98c4d73d0da053527fc",
+  "cat": "tuin",
+  "cap": "Achtergevel vanuit de tuin",
+  "r": 1.499
+ },
+ {
+  "src": "/_blob/ee7418ea2555193834e99ed18a6c75ae",
+  "cat": "tuin",
+  "cap": "Zicht op de tuin",
+  "r": 1.499
+ },
+ {
+  "src": "/_blob/853fc0349a85b0f8bd35590256f13c54",
+  "cat": "tuin",
+  "cap": "Zijkamer van het tuinhuis",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/8ac243b3e176cac9bde9508f030aa5a8",
+  "cat": "tuin",
+  "cap": "De koepelkamer",
+  "r": 1.503
+ },
+ {
+  "src": "/_blob/2a6068f530b0dbef1ee28422ae29b356",
+  "cat": "tuin",
+  "cap": "De gestucte koepel",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/8867914718c962c93bd87f8964b99548",
+  "cat": "tuin",
+  "cap": "Doorkijk in het tuinhuis",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/7e6190ec8d0982b2e760c69815646326",
+  "cat": "details",
+  "cap": "Tekening aan de wand",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/44ce6aab9ef5c9267691044cc69c84ef",
+  "cat": "details",
+  "cap": "Ingelijste tekening",
+  "r": 0.665
+ },
+ {
+  "src": "/_blob/2c44a38e28f81a425f7a0f6427a505ba",
+  "cat": "archief",
+  "cap": "De attiek, archieffoto",
+  "r": 1.498
+ },
+ {
+  "src": "/_blob/489bdfd56b1da839fd78be6584f7b9d2",
+  "cat": "archief",
+  "cap": "Grachtenboek, ca. 1768",
+  "r": 0.897
+ },
+ {
+  "src": "/_blob/4942d492b75da8bfebcd6b62d6fbe023",
+  "cat": "archief",
+  "cap": "Tuinhuis, 1964",
+  "r": 1.677
+ }
+]
