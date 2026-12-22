@@ -42,12 +42,13 @@ class Component extends DCLogic {
   componentDidUpdate() {
     const key = this.state.vw + 'x' + this.state.vh + '|' + this.state.res;
     if (key !== this.mkey) { this.mkey = key; try { requestAnimationFrame(() => this.measure()); } catch (e) {} }
-    if (this.cur === this.shownCur) return;
-    this.shownCur = this.cur;
+    // de jaartallenbalk schuift vloeiend mee met de tijdlijn (geen sprongen per jaar)
+    if (this.railF === this.shownF) return;
+    this.shownF = this.railF;
     try {
       const r = document.getElementById('rail'); if (!r) return;
-      const RW = (this.state.vw || 1440) < 760 ? 76 : 96, c = 48 + this.cur * RW + RW / 2;
-      r.scrollTo({ left: Math.max(0, c - r.clientWidth / 2), behavior: this.state.rm ? 'auto' : 'smooth' });
+      const RW = (this.state.vw || 1440) < 760 ? 76 : 96, c = 48 + this.railF * RW + RW / 2;
+      r.scrollLeft = Math.max(0, c - r.clientWidth / 2);
     } catch (e) {}
   }
   componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); window.removeEventListener('resize', this.onResize); } catch (e) {} }
@@ -127,6 +128,7 @@ class Component extends DCLogic {
     let f = 0;
     if (mid >= centers[centers.length - 1]) f = centers.length - 1;
     else if (mid > centers[0]) { let i = 0; while (mid > centers[i + 1]) i++; f = i + (mid - centers[i]) / (centers[i + 1] - centers[i]); }
+    this.railF = Math.round(f * 1000) / 1000;
     const goTo = (i) => () => { const el = document.getElementById('tijd'); if (el) el.scrollTo({ left: centers[i] - el.clientWidth / 2, behavior: st.rm ? 'auto' : 'smooth' }); };
     const stops = S.map((s, i) => {
       const L = lay[i];
