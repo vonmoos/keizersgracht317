@@ -116,10 +116,17 @@ class Component extends DCLogic {
   // ---- 360°: equirectangulaire foto op een bol (WebGL), slepen om rond te kijken ----
   componentDidMount() {
     try { const q = new URLSearchParams(location.search).get('plek'); if (['gevel', 'v0', 'v1', 'v2', 'v3', 'v4', 'tro', 'tr', 'a0', 'as', 'a1', 'a2', 'ad', 'tuin', 'th'].indexOf(q) >= 0) this.setState({ zone: q, i: 0, mode: '360' }); } catch (e) {}
+    // pijltjestoetsen: vorige/volgende foto (in 360° rondkijken)
+    this.onKey = (e) => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest?.('input, textarea, select, #pano-gl')) return;
+      if (e.key === 'ArrowLeft' && this.kPrev) { e.preventDefault(); this.kPrev(); }
+      if (e.key === 'ArrowRight' && this.kNext) { e.preventDefault(); this.kNext(); }
+    };
+    try { window.addEventListener('keydown', this.onKey); } catch (e) {}
     this.syncPano();
   }
   componentDidUpdate() { this.syncPano(); }
-  componentWillUnmount() { if (this.pv) this.pv.destroy(); this.pv = null; }
+  componentWillUnmount() { if (this.pv) this.pv.destroy(); this.pv = null; try { window.removeEventListener('keydown', this.onKey); } catch (e) {} }
   panoTurn(d) { if (this.pv) this.pv.turn(d); }
   syncPano() {
     const c = document.getElementById('pano-gl');
@@ -196,7 +203,10 @@ class Component extends DCLogic {
     const has = n > 0, hasPano = !!cur.pano, is360 = st.mode === '360' && hasPano;
     const T = tourAll.indexOf(st.zone) >= 0 ? tourAll : tourAll.concat([st.zone]); const k = T.indexOf(st.zone), N = tourAll.length;
     const wrap = (v) => ((v % 50) + 50) % 50;
-    const step = (d) => () => this.setState({ i: (i + d + n) % n });
+    this._i = i;
+    const step = (d) => () => { this._i = (this._i + d + n) % n; this.setState({ i: this._i }); };
+    this.kPrev = is360 ? () => this.panoTurn(-45) : has ? step(-1) : null;
+    this.kNext = is360 ? () => this.panoTurn(45) : has ? step(1) : null;
     return {
       z: { ...cur, where: cur.part + ' · ' + cur.floor }, marks,
       photo: has ? { ...cur.photos[i], two: !!cur.photos[i].src2, mw: cur.photos[i].src2 ? 'calc(50% - 6px)' : '100%' } : { src: '', cap: '', two: false, mw: '100%' }, hasPhotos: has, arrowVis: has || is360 ? 'visible' : 'hidden', hasThumbs: has || hasPano,
