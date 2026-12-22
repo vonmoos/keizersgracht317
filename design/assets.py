@@ -32,3 +32,5 @@ A.update({'mahler':'21c0494b94c166c7f3c968002b860fb2','programma1904':'2b7310229
 A.update({'tuinhuis_nu':'021634e7aeccdcb2a6a4378caadce0f0'})
 
 A.update({'ins004': '1a1ac3f5e8cc8e3bde9d830c8878ed7b'})
+
+A.update(zij_strak='c6ab00a82a8f9cda5198745f672d7937')

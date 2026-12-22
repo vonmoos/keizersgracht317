@@ -10,6 +10,7 @@ LOC={'omgeving':'Keizersgracht','gevel':'Voorgevel aan de Keizersgracht','v0':'K
  'tro':'Hal en trappenhuis · begane grond','tr':'Overloop · trappenhuis','ad':'Dakterras','a0':'Zalen · belétage achterhuis',
  'as':'Keuken en woonkamer · souterrain achterhuis','a1':'Slaapkamers · eerste verdieping achterhuis','a2':'Tweede verdieping achterhuis',
  'a3':'Derde verdieping achterhuis','tuin':'Tuin','th':'Tuinhuis'}
+CATLOC={'buiten':'Keizersgracht','voorhuis':'Voorhuis','trappenhuis':'Trappenhuis','achterhuis':'Achterhuis','tuin':'Tuin'}
 def photos_with_loc():
     import json as _j, re as _re
     z=open(D_ZDATA).read()
@@ -19,7 +20,7 @@ def photos_with_loc():
         for it in lst: zone.setdefault(it['src'],k)
     P=_j.load(open(D_PHOTOS))
     for p in P:
-        p['loc']=p['cap'] if p.get('cat')=='archief' else LOC.get(zone.get(p['src']),'')
+        p['loc']=p['cap'] if p.get('cat')=='archief' else LOC.get(zone.get(p['src']),'') or CATLOC.get(p.get('cat'),'')
     return _j.dumps(P,ensure_ascii=False)
 
 MOPEN=''

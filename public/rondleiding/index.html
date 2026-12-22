@@ -71,7 +71,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 .tgrid{max-width:1312px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(300px,368px) minmax(0,1fr);gap:72px;align-items:start}
 .tstage{display:flex;align-items:center;gap:20px}
 .tbox{position:relative;flex:1 1 auto;min-width:0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-.tbox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.tbox>img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:6px;display:block}
 .tarrow:hover{background:#2E4034!important;color:#F5F2EB!important}
 @media (max-width: 980px){.tgrid{grid-template-columns:1fr;gap:40px}.tstage{gap:10px}.tarrow{width:44px!important;height:44px!important}}
 @media (max-width: 760px){
@@ -116,7 +116,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <section class="tgrid" aria-label="Rondleiding door het huis">
 <aside style="display: flex; flex-direction: column; padding-top: 64px">
 <div class="tmap" style="position: relative; width: 100%; aspect-ratio: 2122 / 1350">
-<img loading="lazy" decoding="async" src="/img/zij_strak.jpg" alt="Zijaanzicht van het huis: kies een plek" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img loading="lazy" decoding="async" src="/img/zij_strak2.jpg" alt="Zijaanzicht van het huis: kies een plek" style="position: absolute; inset: 0; width: 100%; height: 100%">
 
 <button class="kmark" aria-label="gracht, de gevel: Aan de Keizersgracht" aria-pressed="false" style="position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; left: 4.885%; top: 75.247%; z-index: 2">
 <span aria-hidden="true" class="kring" style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(46,64,52,.45); animation-name: none"></span>
@@ -154,13 +154,13 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <span aria-hidden="true" class="ktip" style="position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #2E4034; color: #F5F2EB; font: 500 12px 'Inter Tight', sans-serif; padding: 6px 9px; border-radius: 5px; pointer-events: none; left: 38px; right: auto; opacity: 0">Keuken en woonkamer</span>
 </button>
 
-<button class="kmark" aria-label="tuin, ca. 200 m²: De tuin" aria-pressed="false" style="position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; left: 75.131%; top: 70.948%; z-index: 2">
+<button class="kmark" aria-label="tuin, ca. 200 m²: De tuin" aria-pressed="false" style="position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; left: 75.131%; top: 75.021%; z-index: 2">
 <span aria-hidden="true" class="kring" style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(46,64,52,.45); animation-name: none"></span>
 <span aria-hidden="true" class="kdot" style="position: absolute; left: 50%; top: 50%; border-radius: 50%; box-sizing: border-box; width: 12px; height: 12px; margin-left: -6px; margin-top: -6px; background: #A68A5B; border: 2px solid #F5F2EB; box-shadow: 0 1px 3px rgba(34,40,31,.35)"></span>
 <span aria-hidden="true" class="ktip" style="position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #2E4034; color: #F5F2EB; font: 500 12px 'Inter Tight', sans-serif; padding: 6px 9px; border-radius: 5px; pointer-events: none; left: auto; right: 38px; opacity: 0">De tuin</span>
 </button>
 
-<button class="kmark" aria-label="tuinhuis, 1712: Het tuinhuis" aria-pressed="false" style="position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; left: 93.364%; top: 72.457%; z-index: 2">
+<button class="kmark" aria-label="tuinhuis, 1712: Het tuinhuis" aria-pressed="false" style="position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; left: 93.364%; top: 76.529%; z-index: 2">
 <span aria-hidden="true" class="kring" style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(46,64,52,.45); animation-name: none"></span>
 <span aria-hidden="true" class="kdot" style="position: absolute; left: 50%; top: 50%; border-radius: 50%; box-sizing: border-box; width: 12px; height: 12px; margin-left: -6px; margin-top: -6px; background: #A68A5B; border: 2px solid #F5F2EB; box-shadow: 0 1px 3px rgba(34,40,31,.35)"></span>
 <span aria-hidden="true" class="ktip" style="position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #2E4034; color: #F5F2EB; font: 500 12px 'Inter Tight', sans-serif; padding: 6px 9px; border-radius: 5px; pointer-events: none; left: auto; right: 38px; opacity: 0">Het tuinhuis</span>
@@ -371,7 +371,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <section class="tgrid" aria-label="Rondleiding door het huis">
 <aside style="display: flex; flex-direction: column; padding-top: 64px">
 <div class="tmap" style="position: relative; width: 100%; aspect-ratio: 2122 / 1350">
-<img loading="lazy" decoding="async" src="/img/zij_strak.jpg" alt="Zijaanzicht van het huis: kies een plek" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img loading="lazy" decoding="async" src="/img/zij_strak2.jpg" alt="Zijaanzicht van het huis: kies een plek" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <sc-for list="{{ marks }}" as="m" hint-placeholder-count="14">
 <button class="kmark" onClick="{{ m.pick }}" aria-label="{{ m.aria }}" aria-pressed="{{ m.pressed }}" style="position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; left: {{ m.left }}; top: {{ m.top }}; z-index: {{ m.z }}">
 <span aria-hidden="true" class="kring" style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: {{ m.ring }}; animation-name: {{ m.anim }}"></span>
@@ -539,7 +539,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <script src="/js/config.js?v=01816cfb6d"></script>
 <script src="/js/morphdom.min.js?v=d54936acfe" defer></script>
 <script src="/js/dc-lite.js?v=d3beb6b55b" defer></script>
-<script src="/js/pages/rondleiding.js?v=59bc826a72" defer></script>
+<script src="/js/pages/rondleiding.js?v=b61d10dd7c" defer></script>
 <script src="/js/aanvraag.js?v=1dd8d461f5" defer></script>
 </body>
 </html>
