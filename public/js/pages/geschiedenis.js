@@ -20,7 +20,9 @@ class Component extends DCLogic {
       this.mq = mq; this.onMq = (e) => this.setState({ rm: e.matches });
       mq.addEventListener('change', this.onMq);
       const el = document.getElementById('tijd');
-      this.setState({ rm: mq.matches, vw: el ? el.clientWidth : 1440 });
+      this.setState({ rm: mq.matches, vw: el ? el.clientWidth : 1440, vh: window.innerHeight || 900 });
+      this.onResize = () => { const t = document.getElementById('tijd'); this.setState({ vw: t ? t.clientWidth : window.innerWidth, vh: window.innerHeight || 900 }); };
+      window.addEventListener('resize', this.onResize);
     } catch (e) {}
   }
   componentDidUpdate() {
@@ -32,7 +34,7 @@ class Component extends DCLogic {
       r.scrollTo({ left: Math.max(0, c - r.clientWidth / 2), behavior: this.state.rm ? 'auto' : 'smooth' });
     } catch (e) {}
   }
-  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); } catch (e) {} }
+  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); window.removeEventListener('resize', this.onResize); } catch (e) {} }
   _rv() {
     // hl: in de brochure uitgelicht. imgs: r = breedte/hoogte, sc = schaal t.o.v. hoofdbeeld.
     const S = [
@@ -75,8 +77,12 @@ class Component extends DCLogic {
       { big: 'Nu', title: 'Het volgende hoofdstuk', text: 'De Wildeman is te koop: wonen aan de tuin, werken aan de gracht.', end: true,
         imgs: [{ src: '/img/ins005.jpg', r: 1.503, alt: 'De gevel aan de Keizersgracht', cap: 'De Wildeman aan de Keizersgracht' }] }
     ];
-    const vw0 = this.state.vw || 1440, sm = vw0 < 760;
-    const MAXW = sm ? vw0 - 40 : 1000, ROWH = sm ? 340 : 400, GAP = sm ? 10 : 20, PAD = sm ? 20 : 160, SPACE = sm ? 56 : 200, MINW = sm ? vw0 - 40 : 520, TXTW = sm ? vw0 - 40 : 600, RW = sm ? 76 : 96, PAR = sm ? 90 : 260;
+    const vw0 = this.state.vw || 1440, sm = vw0 < 760, vh0 = Math.min(this.state.vh || 1100, 1400);
+    const cl = (a, v, b) => Math.max(a, Math.min(b, v));
+    // alles van een stop (jaartal, beeld, tekst) past op één scherm
+    const YEAR = sm ? cl(72, Math.round(vh0 * 0.12), 116) : cl(96, Math.round(vh0 * 0.15), 200);
+    const PT = sm ? 28 : 40, ARR = sm ? 44 : 56;
+    const MAXW = sm ? vw0 - 40 : 1000, ROWH = sm ? cl(200, Math.round(vh0 * 0.36), 320) : cl(220, vh0 - 580, 400), GAP = sm ? 10 : 20, PAD = sm ? 20 : 160, SPACE = sm ? 56 : 200, MINW = sm ? vw0 - 40 : 520, TXTW = sm ? vw0 - 40 : 600, RW = sm ? 76 : 96, PAR = sm ? 90 : 260;
     const lay = S.map((s) => {
       if (!s.imgs) return { w: TXTW, row: 0, ims: [] };
       const k = s.imgs.map((m) => m.r * (m.sc || 1)).reduce((a, b) => a + b, 0);
@@ -112,7 +118,10 @@ class Component extends DCLogic {
         tf: st.rm ? 'none' : 'scale(' + (1 - a * 0.08).toFixed(3) + ')',
         yearTf: st.rm ? 'none' : 'translateX(' + Math.round(d * -PAR) + 'px)' };
     });
-    return { stops, pad: PAD + 'px', space: SPACE + 'px',
+    const arrowTop = PT + Math.round(YEAR * 0.78) + 18 + 10 + 28 + Math.round(ROWH / 2 - ARR / 2);
+    return { stops, pad: PAD + 'px', space: SPACE + 'px', padT: PT + 'px', yearSize: YEAR + 'px',
+      arrowTop: arrowTop + 'px', arrowS: ARR + 'px', arrowX: (sm ? 6 : 24) + 'px', fadeW: (sm ? 28 : 140) + 'px',
+      prevOp: cur > 0 ? 1 : 0.25, prevPe: cur > 0 ? 'auto' : 'none', nextOp: cur < S.length - 1 ? 1 : 0.25, nextPe: cur < S.length - 1 ? 'auto' : 'none',
       railW: (S.length * RW) + 'px',
       progress: Math.round(RW / 2 + f * RW) + 'px',
       rail: S.map((s, i) => ({ y: s.big, w: RW + 'px', pick: goTo(i), label: s.big + (s.hl ? ', uitgelicht' : ''), current: i === cur ? 'true' : 'false', color: i === cur ? '#2E4034' : '#5E6459', fw: i === cur ? 600 : 400, dot: s.hl ? '#A68A5B' : 'transparent' })),

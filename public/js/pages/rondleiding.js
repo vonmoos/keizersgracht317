@@ -124,7 +124,7 @@ class Component extends DCLogic {
       z: { ...cur, where: cur.part + ' · ' + cur.floor }, marks,
       photo: has ? cur.photos[i] : { src: '', cap: '' }, hasPhotos: has, arrowVis: has || is360 ? 'visible' : 'hidden', hasThumbs: has || hasPano,
       showFoto: has && !is360, show360: is360, showEmpty: !has && !is360, hasPano,
-      caption: is360 ? '360°-opname · ' + cur.title : !has ? '' : cur.photos[i].cap + ' · ' + (i + 1) + ' / ' + n,
+      caption: is360 ? '360°-opname' : !has ? '' : (i + 1) + ' / ' + n,
       prev: is360 ? () => this.panoTurn(-45) : step(-1),
       next: is360 ? () => this.panoTurn(45) : step(1),
       prevLabel: is360 ? 'Kijk naar links' : 'Vorige foto', nextLabel: is360 ? 'Kijk naar rechts' : 'Volgende foto',

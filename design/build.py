@@ -2,6 +2,26 @@ import re,sys,os
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); from assets import A
 SRC=D+'/src'; OUT=D+'/out/project'
 inc={f[:-5]:open(f'{SRC}/inc/{f}').read() for f in os.listdir(f'{SRC}/inc')} if os.path.isdir(f'{SRC}/inc') else {}
+D_ZDATA=D+'/zdata.js'; D_PHOTOS=D+'/photos.json'
+
+# Onderschrift per foto: waar in het huis hij is gemaakt (in plaats van een beschrijvende titel)
+LOC={'omgeving':'Keizersgracht','gevel':'Voorgevel aan de Keizersgracht','v0':'Kantoor · begane grond voorhuis','v1':'Kantoor · eerste verdieping voorhuis',
+ 'v2':'Kantoor · tweede verdieping voorhuis','v3':'Kantoor · derde verdieping voorhuis','v4':'Kantoor · vierde verdieping voorhuis','vs':'Souterrain voorhuis',
+ 'tro':'Hal en trappenhuis · begane grond','tr':'Overloop · trappenhuis','ad':'Dakterras','a0':'Zalen · belétage achterhuis',
+ 'as':'Keuken en woonkamer · souterrain achterhuis','a1':'Slaapkamers · eerste verdieping achterhuis','a2':'Tweede verdieping achterhuis',
+ 'a3':'Derde verdieping achterhuis','tuin':'Tuin','th':'Tuinhuis'}
+def photos_with_loc():
+    import json as _j, re as _re
+    z=open(D_ZDATA).read()
+    ph=_j.loads(_re.search(r'const PH = (\{.*?\});\n',z,_re.S).group(1))
+    zone={}
+    for k,lst in ph.items():
+        for it in lst: zone.setdefault(it['src'],k)
+    P=_j.load(open(D_PHOTOS))
+    for p in P:
+        p['loc']=p['cap'] if p.get('cat')=='archief' else LOC.get(zone.get(p['src']),'')
+    return _j.dumps(P,ensure_ascii=False)
+
 MOPEN=''
 NAV=[('Overzicht','Main.dc.html'),('Geschiedenis','Geschiedenis-vlucht.dc.html'),('Rondleiding','Rondleiding-paneel.dc.html'),('Foto&#39;s','Fotos-per-ruimte.dc.html')]
 def nav(m):
@@ -33,8 +53,8 @@ for f in sorted(os.listdir(SRC)):
     if not f.endswith('.dc.html'): continue
     s=open(f'{SRC}/{f}').read()
     s=re.sub(r'%%NAV:([^:]+):(\w+)%%',nav,s)
-    s=s.replace('%%ZDATA%%',open(D+'/zdata.js').read())
-    s=s.replace('%%PHOTOS%%',open(D+'/photos.json').read())
+    s=s.replace('%%ZDATA%%',open(D_ZDATA).read())
+    s=s.replace('%%PHOTOS%%',photos_with_loc())
     s=re.sub(r'%%INC:(\w+)%%',lambda m:inc[m.group(1)],s)
     s=re.sub(r'%%HEAD:([^%]+)%%',lambda m:inc['head'].replace('TITLE',m.group(1)),s)
     def img(m):

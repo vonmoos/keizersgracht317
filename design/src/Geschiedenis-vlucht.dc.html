@@ -6,22 +6,18 @@
 <div style="background: #F5F2EB; color: #22281F; font-family: 'Inter Tight', sans-serif; min-width: 320px">
 %%NAV:Geschiedenis:light%%
 
-<section class="r-pt-s" style="max-width: 1312px; margin: 0 auto; padding: 120px clamp(20px, 4vw, 48px) 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<section class="r-pt-s" style="max-width: 1312px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 0">
 <h1 class="r-h1" style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.08; color: #2E4034; max-width: 860px; margin: 0">Vier eeuwen wonen en werken achter één&nbsp;gevel</h1>
-<div style="display: flex; align-items: center; gap: 10px">
-<button onClick="{{ prev }}" aria-label="Vorige periode" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #2E4034; background: transparent; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<button onClick="{{ next }}" aria-label="Volgende periode" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: #2E4034; color: #F5F2EB; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-</div>
 </section>
 
 <!-- De horizontale vlucht -->
 <section aria-label="Tijdlijn, horizontaal te scrollen" style="position: relative">
-<div id="tijd" tabindex="0" onScroll="{{ onScroll }}" class="r-tl" style="overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; padding: 72px 0 96px; outline-offset: -4px">
+<div id="tijd" tabindex="0" onScroll="{{ onScroll }}" style="overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; padding: {{ padT }} 0 40px; outline-offset: -4px">
 <ol style="list-style: none; margin: 0; padding: 0 {{ pad }}; display: flex; gap: {{ space }}; width: max-content; align-items: flex-start">
 <sc-for list="{{ stops }}" as="s" hint-placeholder-count="4">
-<li style="width: {{ s.w }}; flex: none; scroll-snap-align: center; display: flex; flex-direction: column; gap: 36px; opacity: {{ s.op }}; transform: {{ s.tf }}; transform-origin: 50% 40%">
+<li style="width: {{ s.w }}; flex: none; scroll-snap-align: center; display: flex; flex-direction: column; gap: 28px; opacity: {{ s.op }}; transform: {{ s.tf }}; transform-origin: 50% 40%">
 <div aria-hidden="true" style="align-self: flex-start; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: {{ s.yearTf }}">
-<span class="r-year" style="font-family: 'Cormorant Garamond', serif; font-size: 220px; line-height: .78; color: #D3D9CF; white-space: nowrap">{{ s.big }}</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: {{ yearSize }}; line-height: .78; color: #D3D9CF; white-space: nowrap">{{ s.big }}</span>
 <span style="width: 10px; height: 10px; border-radius: 50%; background: {{ s.dot }}"></span>
 </div>
 <sc-if value="{{ s.hasImgs }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 20px; align-items: flex-start">
@@ -42,6 +38,10 @@
 </sc-for>
 </ol>
 </div>
+<div aria-hidden="true" style="position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: {{ fadeW }}; pointer-events: none; background: linear-gradient(90deg, #F5F2EB 15%, rgba(245,242,235,0))"></div>
+<div aria-hidden="true" style="position: absolute; z-index: 2; right: 0; top: 0; bottom: 0; width: {{ fadeW }}; pointer-events: none; background: linear-gradient(270deg, #F5F2EB 15%, rgba(245,242,235,0))"></div>
+<button onClick="{{ prev }}" aria-label="Vorige periode" style="position: absolute; z-index: 3; left: {{ arrowX }}; top: {{ arrowTop }}; width: {{ arrowS }}; height: {{ arrowS }}; border-radius: 50%; border: 1px solid #2E4034; background: rgba(245,242,235,.94); color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(34,40,31,.14); opacity: {{ prevOp }}; pointer-events: {{ prevPe }}; transition: opacity .2s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button onClick="{{ next }}" aria-label="Volgende periode" style="position: absolute; z-index: 3; right: {{ arrowX }}; top: {{ arrowTop }}; width: {{ arrowS }}; height: {{ arrowS }}; border-radius: 50%; border: 0; background: #2E4034; color: #F5F2EB; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(34,40,31,.18); opacity: {{ nextOp }}; pointer-events: {{ nextPe }}; transition: opacity .2s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </section>
 
 <!-- Jaartallenrail, zelf ook scrollbaar -->
@@ -73,7 +73,9 @@ class Component extends DCLogic {
       this.mq = mq; this.onMq = (e) => this.setState({ rm: e.matches });
       mq.addEventListener('change', this.onMq);
       const el = document.getElementById('tijd');
-      this.setState({ rm: mq.matches, vw: el ? el.clientWidth : 1440 });
+      this.setState({ rm: mq.matches, vw: el ? el.clientWidth : 1440, vh: window.innerHeight || 900 });
+      this.onResize = () => { const t = document.getElementById('tijd'); this.setState({ vw: t ? t.clientWidth : window.innerWidth, vh: window.innerHeight || 900 }); };
+      window.addEventListener('resize', this.onResize);
     } catch (e) {}
   }
   componentDidUpdate() {
@@ -85,7 +87,7 @@ class Component extends DCLogic {
       r.scrollTo({ left: Math.max(0, c - r.clientWidth / 2), behavior: this.state.rm ? 'auto' : 'smooth' });
     } catch (e) {}
   }
-  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); } catch (e) {} }
+  componentWillUnmount() { try { this.mq.removeEventListener('change', this.onMq); window.removeEventListener('resize', this.onResize); } catch (e) {} }
   renderVals() {
     // hl: in de brochure uitgelicht. imgs: r = breedte/hoogte, sc = schaal t.o.v. hoofdbeeld.
     const S = [
@@ -128,8 +130,12 @@ class Component extends DCLogic {
       { big: 'Nu', title: 'Het volgende hoofdstuk', text: 'De Wildeman is te koop: wonen aan de tuin, werken aan de gracht.', end: true,
         imgs: [{ src: '@@ins005', r: 1.503, alt: 'De gevel aan de Keizersgracht', cap: 'De Wildeman aan de Keizersgracht' }] }
     ];
-    const vw0 = this.state.vw || 1440, sm = vw0 < 760;
-    const MAXW = sm ? vw0 - 40 : 1000, ROWH = sm ? 340 : 400, GAP = sm ? 10 : 20, PAD = sm ? 20 : 160, SPACE = sm ? 56 : 200, MINW = sm ? vw0 - 40 : 520, TXTW = sm ? vw0 - 40 : 600, RW = sm ? 76 : 96, PAR = sm ? 90 : 260;
+    const vw0 = this.state.vw || 1440, sm = vw0 < 760, vh0 = Math.min(this.state.vh || 1100, 1400);
+    const cl = (a, v, b) => Math.max(a, Math.min(b, v));
+    // alles van een stop (jaartal, beeld, tekst) past op één scherm
+    const YEAR = sm ? cl(72, Math.round(vh0 * 0.12), 116) : cl(96, Math.round(vh0 * 0.15), 200);
+    const PT = sm ? 28 : 40, ARR = sm ? 44 : 56;
+    const MAXW = sm ? vw0 - 40 : 1000, ROWH = sm ? cl(200, Math.round(vh0 * 0.36), 320) : cl(220, vh0 - 580, 400), GAP = sm ? 10 : 20, PAD = sm ? 20 : 160, SPACE = sm ? 56 : 200, MINW = sm ? vw0 - 40 : 520, TXTW = sm ? vw0 - 40 : 600, RW = sm ? 76 : 96, PAR = sm ? 90 : 260;
     const lay = S.map((s) => {
       if (!s.imgs) return { w: TXTW, row: 0, ims: [] };
       const k = s.imgs.map((m) => m.r * (m.sc || 1)).reduce((a, b) => a + b, 0);
@@ -165,7 +171,10 @@ class Component extends DCLogic {
         tf: st.rm ? 'none' : 'scale(' + (1 - a * 0.08).toFixed(3) + ')',
         yearTf: st.rm ? 'none' : 'translateX(' + Math.round(d * -PAR) + 'px)' };
     });
-    return { stops, pad: PAD + 'px', space: SPACE + 'px',
+    const arrowTop = PT + Math.round(YEAR * 0.78) + 18 + 10 + 28 + Math.round(ROWH / 2 - ARR / 2);
+    return { stops, pad: PAD + 'px', space: SPACE + 'px', padT: PT + 'px', yearSize: YEAR + 'px',
+      arrowTop: arrowTop + 'px', arrowS: ARR + 'px', arrowX: (sm ? 6 : 24) + 'px', fadeW: (sm ? 28 : 140) + 'px',
+      prevOp: cur > 0 ? 1 : 0.25, prevPe: cur > 0 ? 'auto' : 'none', nextOp: cur < S.length - 1 ? 1 : 0.25, nextPe: cur < S.length - 1 ? 'auto' : 'none',
       railW: (S.length * RW) + 'px',
       progress: Math.round(RW / 2 + f * RW) + 'px',
       rail: S.map((s, i) => ({ y: s.big, w: RW + 'px', pick: goTo(i), label: s.big + (s.hl ? ', uitgelicht' : ''), current: i === cur ? 'true' : 'false', color: i === cur ? '#2E4034' : '#5E6459', fw: i === cur ? 600 : 400, dot: s.hl ? '#A68A5B' : 'transparent' })),
