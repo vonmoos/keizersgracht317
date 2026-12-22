@@ -23,9 +23,25 @@ class Component extends DCLogic {
       this.setState({ rm: mq.matches, vw: el ? el.clientWidth : 1440, vh: window.innerHeight || 900 });
       this.onResize = () => { const t = document.getElementById('tijd'); this.setState({ vw: t ? t.clientWidth : window.innerWidth, vh: window.innerHeight || 900 }); };
       window.addEventListener('resize', this.onResize);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.measure());
+    } catch (e) {}
+  }
+  // meet hoeveel ruimte de teksten en bijschriften echt nodig hebben, zodat alles boven de rail past
+  measure() {
+    try {
+      let m = 0;
+      document.querySelectorAll('#tijd > ol > li').forEach((li) => {
+        const t = li.querySelector('.tl-txt'); if (!t) return;
+        let c = 0; li.querySelectorAll('.tl-cap').forEach((f) => { c = Math.max(c, f.offsetHeight); });
+        m = Math.max(m, t.offsetHeight + (c ? c + 12 : 0) + 28 + 20);
+      });
+      m = Math.ceil(m);
+      if (m && Math.abs(m - (this.state.res || 0)) > 6) this.setState({ res: m });
     } catch (e) {}
   }
   componentDidUpdate() {
+    const key = this.state.vw + 'x' + this.state.vh + '|' + this.state.res;
+    if (key !== this.mkey) { this.mkey = key; try { requestAnimationFrame(() => this.measure()); } catch (e) {} }
     if (this.cur === this.shownCur) return;
     this.shownCur = this.cur;
     try {
@@ -80,16 +96,27 @@ class Component extends DCLogic {
     const vw0 = this.state.vw || 1440, sm = vw0 < 760, vh0 = Math.min(this.state.vh || 1100, 1400);
     const cl = (a, v, b) => Math.max(a, Math.min(b, v));
     // alles van een stop (jaartal, beeld, tekst) past op één scherm
-    const YEAR = sm ? cl(72, Math.round(vh0 * 0.12), 116) : cl(96, Math.round(vh0 * 0.15), 200);
-    const PT = sm ? 28 : 40, ARR = sm ? 44 : 56;
-    const MAXW = sm ? vw0 - 40 : 1000, ROWH = sm ? cl(200, Math.round(vh0 * 0.36), 320) : cl(220, vh0 - 580, 400), GAP = sm ? 10 : 20, PAD = sm ? 20 : 160, SPACE = sm ? 56 : 200, MINW = sm ? vw0 - 40 : 520, TXTW = sm ? vw0 - 40 : 600, RW = sm ? 76 : 96, PAR = sm ? 90 : 260;
+    // grote jaartallen; de voet valt een klein stukje over de beelden
+    // op een heel breed scherm staat het jaartal links van de beelden, anders erboven
+    const side = !sm && vw0 >= 1700 && vw0 / vh0 >= 1.7, RES = this.state.res || 300;
+    let YEAR = sm ? cl(88, Math.round(vh0 * 0.14), 136) : side ? cl(120, Math.round(vh0 * 0.17), 210) : cl(130, Math.round(vh0 * 0.22), 260);
+    // bij weinig hoogte wordt het jaartal kleiner, zodat de beelden niet te klein worden
+    if (!sm && !side) YEAR = Math.max(110, Math.min(YEAR, Math.floor((vh0 - 72 - (vh0 >= 600 ? (vh0 < 800 ? 66 : 76) : 34) - 32 - RES - 180) / (0.78 * 0.86))));
+    const HY = Math.round(YEAR * 0.78), OV = Math.round(HY * 0.14) + 28, VISY = side ? 0 : HY - OV + 28, OVX = Math.round(YEAR * 0.12);
+    const yw = (b) => Math.round(YEAR * 0.5 * b.length);
+    const PT = sm ? 20 : 32, ARR = sm ? 44 : 56;
+    // de rail onderin: bij een laag scherm alleen de lijn met stippen
+    const labels = vh0 >= 600, RAILH = labels ? (vh0 < 800 ? 66 : 76) : 34;
+    const MAXW = sm ? vw0 - 40 : 1000, ROWH = sm ? cl(180, Math.round(vh0 * 0.34), 320) : cl(140, vh0 - 72 - RAILH - PT - VISY - RES, 440), GAP = sm ? 10 : 20, PAD = sm ? 20 : 160, SPACE = sm ? 56 : 200, MINW = sm ? vw0 - 40 : 520, TXTW = sm ? vw0 - 40 : 600, RW = sm ? 76 : 96, PAR = sm ? 90 : 260;
     const lay = S.map((s) => {
-      if (!s.imgs) return { w: TXTW, row: 0, ims: [] };
+      const yo = side ? yw(s.big) + (s.imgs ? -OVX : 32) : 0;
+      if (!s.imgs) return { w: TXTW + yo, body: TXTW, row: 0, ims: [], yo };
       const k = s.imgs.map((m) => m.r * (m.sc || 1)).reduce((a, b) => a + b, 0);
       const h = Math.min(ROWH, (MAXW - GAP * (s.imgs.length - 1)) / k);
       const ims = s.imgs.map((m) => Math.round(m.r * h * (m.sc || 1)));
       const vis = ims.reduce((a, b) => a + b, 0) + GAP * (s.imgs.length - 1);
-      return { w: Math.max(MINW, vis), row: Math.round(h), ims };
+      const body = Math.max(MINW, vis);
+      return { w: body + yo, body, row: Math.round(h), ims, yo };
     });
     const centers = []; let acc = PAD;
     lay.forEach((l) => { centers.push(acc + l.w / 2); acc += l.w + SPACE; });
@@ -111,18 +138,20 @@ class Component extends DCLogic {
           tagB: (h - 34) + 'px', tagBg: m.tag === 'NU' ? '#F5F2EB' : 'rgba(34,40,31,.78)', tagFg: m.tag === 'NU' ? '#2E4034' : '#F5F2EB' };
       });
       return { big: s.big, title: s.title || '', text: s.text, quote: s.quote || '', imgs,
-        w: L.w + 'px', rowH: L.row + 'px', tw: Math.min(L.w, TXTW) + 'px',
+        w: L.w + 'px', rowH: L.row + 'px', tw: Math.min(L.body, TXTW) + 'px',
         hasImgs: imgs.length > 0, isText: !!s.quote, hasTitle: !!s.title, isEnd: !!s.end,
-        dot: s.hl ? '#A68A5B' : 'transparent',
+        yearMb: (side ? 0 : s.imgs || s.quote ? -OV : 0) + 'px', yearMr: (side ? (s.imgs ? -OVX : 32) : 0) + 'px',
         op: st.rm ? 1 : (1 - a * 0.55).toFixed(3),
         tf: st.rm ? 'none' : 'scale(' + (1 - a * 0.08).toFixed(3) + ')',
-        yearTf: st.rm ? 'none' : 'translateX(' + Math.round(d * -PAR) + 'px)' };
+        yearTf: st.rm ? 'none' : 'translateX(' + Math.round(d * -(side ? 40 : PAR)) + 'px)' };
     });
-    const arrowTop = PT + Math.round(YEAR * 0.78) + 18 + 10 + 28 + Math.round(ROWH / 2 - ARR / 2);
-    return { stops, pad: PAD + 'px', space: SPACE + 'px', padT: PT + 'px', yearSize: YEAR + 'px',
+    const arrowTop = PT + VISY + Math.round(ROWH / 2 - ARR / 2);
+    const low = !sm && vh0 < 820;
+    return { tFs: low ? '31px' : '38px', txFs: low ? '16px' : '18px', txLh: low ? '1.6' : '1.7', stops, liDir: side ? 'row' : 'column', liGap: side ? '0px' : '28px', pad: PAD + 'px', space: SPACE + 'px', padT: PT + 'px', yearSize: YEAR + 'px',
       arrowTop: arrowTop + 'px', arrowS: ARR + 'px', arrowX: (sm ? 6 : 24) + 'px', fadeW: (sm ? 28 : 140) + 'px',
       prevOp: cur > 0 ? 1 : 0.25, prevPe: cur > 0 ? 'auto' : 'none', nextOp: cur < S.length - 1 ? 1 : 0.25, nextPe: cur < S.length - 1 ? 'auto' : 'none',
-      railW: (S.length * RW) + 'px',
+      railW: (S.length * RW) + 'px', railLabels: labels, railFs: vh0 < 800 ? '18px' : '20px',
+      railPad: labels ? (vh0 < 800 ? '6px 0 4px' : '8px 0 6px') : '10px 0 8px', railMin: labels ? (vh0 < 800 ? '44px' : '52px') : '24px',
       progress: Math.round(RW / 2 + f * RW) + 'px',
       rail: S.map((s, i) => ({ y: s.big, w: RW + 'px', pick: goTo(i), label: s.big + (s.hl ? ', uitgelicht' : ''), current: i === cur ? 'true' : 'false', color: i === cur ? '#2E4034' : '#5E6459', fw: i === cur ? 600 : 400, dot: s.hl ? '#A68A5B' : 'transparent' })),
       onScroll: (e) => this.setState({ x: e.currentTarget.scrollLeft, vw: e.currentTarget.clientWidth }),
