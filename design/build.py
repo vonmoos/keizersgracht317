@@ -17,7 +17,9 @@ def photos_with_loc():
     ph=_j.loads(_re.search(r'const PH = (\{.*?\});\n',z,_re.S).group(1))
     zone={}
     for k,lst in ph.items():
-        for it in lst: zone.setdefault(it['src'],k)
+        for it in lst:
+            zone.setdefault(it['src'],k)
+            if it.get('src2'): zone.setdefault(it['src2'],k)
     P=_j.load(open(D_PHOTOS))
     for p in P:
         p['loc']=p['cap'] if p.get('cat')=='archief' else LOC.get(zone.get(p['src']),'') or CATLOC.get(p.get('cat'),'')

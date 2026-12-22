@@ -6,12 +6,6 @@
   "r": 1.503
  },
  {
-  "src": "/_blob/1a1ac3f5e8cc8e3bde9d830c8878ed7b",
-  "cat": "buiten",
-  "cap": "De Wildeman vanaf de overkant",
-  "r": 1.503
- },
- {
   "src": "/_blob/091b5c960c68046e72ac9a100610e0a1",
   "cat": "buiten",
   "cap": "De gevel aan de Keizersgracht",
@@ -46,12 +40,6 @@
   "cat": "buiten",
   "cap": "De gracht voor het huis",
   "r": 1.503
- },
- {
-  "src": "/_blob/86a666e2d83f1802ca18f9cc923b1f3b",
-  "cat": "buiten",
-  "cap": "In De 9 Straatjes",
-  "r": 0.665
  },
  {
   "src": "/_blob/7f7e4dc1ed83e058fc2dee95aa87eb1e",
@@ -360,12 +348,6 @@
   "r": 0.666
  },
  {
-  "src": "/_blob/979cc7ef796344d77ed60e0de5e40156",
-  "cat": "achterhuis",
-  "cap": "Woonkamer aan de tuin",
-  "r": 1.5
- },
- {
   "src": "/_blob/48ea543a43e9fa9160f5f5e8a4297a28",
   "cat": "achterhuis",
   "cap": "Woonkamer",
@@ -418,24 +400,6 @@
   "cat": "tuin",
   "cap": "Tuinpad naar het tuinhuis",
   "r": 1.503
- },
- {
-  "src": "/_blob/247dffcc77fad1b365d6df55fb31cbc2",
-  "cat": "tuin",
-  "cap": "Tuin met tuinhuis",
-  "r": 1.503
- },
- {
-  "src": "/_blob/534f6a5949af3edb65ba33a434b7af94",
-  "cat": "tuin",
-  "cap": "Het tuinhuis uit 1712",
-  "r": 1.503
- },
- {
-  "src": "/_blob/a6e5e113e9f51191d72bba5dc52cf803",
-  "cat": "tuin",
-  "cap": "Het tuinhuis",
-  "r": 0.665
  },
  {
   "src": "/_blob/ab93391f5d76619130e03c1a3b79cc63",
@@ -502,6 +466,12 @@
   "cat": "details",
   "cap": "Ingelijste tekening",
   "r": 0.665
+ },
+ {
+  "src": "/_blob/0464ffef1a217c2e0877104f66383edd",
+  "cat": "details",
+  "cap": "Grauwtje met putti",
+  "r": 1.499
  },
  {
   "src": "/_blob/2c44a38e28f81a425f7a0f6427a505ba",

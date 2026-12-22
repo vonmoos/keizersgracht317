@@ -10,7 +10,8 @@
 .tgrid{max-width:1312px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(300px,368px) minmax(0,1fr);gap:72px;align-items:start}
 .tstage{display:flex;align-items:center;gap:20px}
 .tbox{position:relative;flex:1 1 auto;min-width:0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-.tbox>img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:6px;display:block}
+.tpair{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px}
+.tpair>img{display:block;width:auto;height:auto;max-height:100%;border-radius:6px;flex:none}
 .tarrow:hover{background:#2E4034!important;color:#F5F2EB!important}
 @media (max-width: 980px){.tgrid{grid-template-columns:1fr;gap:40px}.tstage{gap:10px}.tarrow{width:44px!important;height:44px!important}}
 @media (max-width: 760px){
@@ -64,7 +65,7 @@
 <button aria-label="{{ prevLabel }}" onClick="{{ prev }}" class="tarrow" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #2E4034; background: transparent; color: #2E4034; cursor: pointer; display: flex; align-items: center; justify-content: center; visibility: {{ arrowVis }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 <div class="tbox" role="region" aria-label="Kijker: {{ z.title }}" onPointerDown="{{ pDown }}" onPointerMove="{{ pMove }}" onPointerUp="{{ pUp }}" onPointerCancel="{{ pUp }}" style="cursor: {{ cursor }}">
 <sc-if value="{{ showFoto }}" hint-placeholder-val="{{ true }}">
-<img src="{{ photo.src }}" alt="{{ photo.cap }}">
+<div class="tpair"><img src="{{ photo.src }}" alt="{{ photo.cap }}" style="max-width: {{ photo.mw }}"><sc-if value="{{ photo.two }}" hint-placeholder-val="{{ false }}"><img src="{{ photo.src2 }}" alt="{{ photo.cap2 }}" style="max-width: {{ photo.mw }}"></sc-if></div>
 </sc-if>
 <sc-if value="{{ show360 }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; border-radius: 6px; overflow: hidden">
@@ -93,7 +94,7 @@
 <div class="tmeta" style="margin: 16px 68px 0"><sc-if value="{{ hasThumbs }}" hint-placeholder-val="{{ true }}">
 <div class="tthumbs" role="group" aria-label="Foto’s van deze plek" style="display: flex; gap: 8px; overflow-x: auto; padding: 3px">
 <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="6">
-<button onClick="{{ t.pick }}" aria-label="{{ t.cap }}" style="position: relative; flex: 0 0 64px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 4px; outline: {{ t.ring }}; outline-offset: 2px"><img data-small src="{{ t.src }}" alt="" style="display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 4px"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: rgba(31,38,32,.45); color: #F5F2EB; font: 600 13px 'Inter Tight', sans-serif; letter-spacing: .04em; opacity: {{ t.badgeOp }}">{{ t.badge }}</span></button>
+<button onClick="{{ t.pick }}" aria-label="{{ t.cap }}" style="position: relative; flex: 0 0 64px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 4px; outline: {{ t.ring }}; outline-offset: 2px"><span style="display: flex; gap: 2px; width: 64px; height: 64px"><img data-small src="{{ t.src }}" alt="" style="display: block; flex: 1 1 0; min-width: 0; height: 64px; object-fit: cover; border-radius: 4px"><sc-if value="{{ t.two }}" hint-placeholder-val="{{ false }}"><img data-small src="{{ t.src2 }}" alt="" style="display: block; flex: 1 1 0; min-width: 0; height: 64px; object-fit: cover; border-radius: 4px"></sc-if></span><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: rgba(31,38,32,.45); color: #F5F2EB; font: 600 13px 'Inter Tight', sans-serif; letter-spacing: .04em; opacity: {{ t.badgeOp }}">{{ t.badge }}</span></button>
 </sc-for>
 </div>
 </sc-if></div>
@@ -198,7 +199,7 @@ class Component extends DCLogic {
     const step = (d) => () => this.setState({ i: (i + d + n) % n });
     return {
       z: { ...cur, where: cur.part + ' · ' + cur.floor }, marks,
-      photo: has ? cur.photos[i] : { src: '', cap: '' }, hasPhotos: has, arrowVis: has || is360 ? 'visible' : 'hidden', hasThumbs: has || hasPano,
+      photo: has ? { ...cur.photos[i], two: !!cur.photos[i].src2, mw: cur.photos[i].src2 ? 'calc(50% - 6px)' : '100%' } : { src: '', cap: '', two: false, mw: '100%' }, hasPhotos: has, arrowVis: has || is360 ? 'visible' : 'hidden', hasThumbs: has || hasPano,
       showFoto: has && !is360, show360: is360, showEmpty: !has && !is360, hasPano,
       caption: is360 ? '360°-opname' : !has ? '' : (i + 1) + ' / ' + n,
       prev: is360 ? () => this.panoTurn(-45) : step(-1),
@@ -212,7 +213,7 @@ class Component extends DCLogic {
       fotoPressed: is360 ? 'false' : 'true', panoPressed: is360 ? 'true' : 'false',
       fotoBg: is360 ? 'transparent' : '#2E4034', fotoFg: is360 ? '#2E4034' : '#F5F2EB',
       panoBg: is360 ? '#2E4034' : 'transparent', panoFg: is360 ? '#F5F2EB' : '#2E4034',
-      thumbs: (hasPano ? [{ src: cur.pano, cap: '360°-opname van ' + cur.title, ring: is360 ? '2px solid #A68A5B' : '2px solid transparent', pick: () => this.setState({ mode: '360' }), badge: '360°', badgeOp: 1 }] : []).concat(cur.photos.map((p, j) => ({ ...p, badge: '', badgeOp: 0, ring: j === i && !is360 ? '2px solid #A68A5B' : '2px solid transparent', pick: () => this.setState({ i: j, mode: 'foto' }) }))),
+      thumbs: (hasPano ? [{ src: cur.pano, cap: '360°-opname van ' + cur.title, two: false, ring: is360 ? '2px solid #A68A5B' : '2px solid transparent', pick: () => this.setState({ mode: '360' }), badge: '360°', badgeOp: 1 }] : []).concat(cur.photos.map((p, j) => ({ ...p, two: !!p.src2, cap: p.src2 ? p.cap + ' en ' + p.cap2 : p.cap, badge: '', badgeOp: 0, ring: j === i && !is360 ? '2px solid #A68A5B' : '2px solid transparent', pick: () => this.setState({ i: j, mode: 'foto' }) }))),
       stopNo: Math.min(k + 1, N), stopTotal: N, nextStopName: Z[T[(k + 1) % T.length]].title.toLowerCase(),
       prevStop: go(T[(k - 1 + T.length) % T.length]), nextStop: go(T[(k + 1) % T.length])
     };
